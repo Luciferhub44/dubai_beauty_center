@@ -154,3 +154,59 @@ details.faq > summary::-webkit-details-marker { display: none; }
 details.faq .faq-chevron { transition: transform .35s cubic-bezier(.22,1,.36,1); }
 details.faq[open] .faq-chevron { transform: rotate(180deg); }
 details.faq .faq-body { animation: rise .45s cubic-bezier(.22,1,.36,1) both; }
+
+/* ---------- 21st.dev pattern upgrades: header, footer, cards, gallery ---------- */
+/* Shiny button sweep (magicui shiny-button pattern) */
+.btn { position: relative; overflow: hidden; }
+.btn::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%);
+  transform: translateX(-120%); transition: transform .8s cubic-bezier(.22,1,.36,1);
+}
+.btn:hover::after { transform: translateX(120%); }
+
+/* Scroll progress (aceternity scroll-progress pattern) */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px; z-index: 60;
+  background: linear-gradient(to right, var(--color-burgundy), var(--color-gold), var(--color-goldlight));
+  transition: width .12s linear;
+}
+
+/* Spotlight card border (aceternity card-spotlight pattern) */
+.spotlight { position: relative; }
+.spotlight::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(160deg, rgba(217,188,138,.85), transparent 40%, transparent 65%, rgba(92,31,36,.7));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity .45s;
+}
+.spotlight:hover::before { opacity: 1; }
+
+/* Footer giant wordmark gradient (aceternity text-gradient pattern) */
+.footer-wordmark {
+  background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(217,188,138,.05) 70%, transparent);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* Masonry gallery (21st.dev galleries pattern) */
+.masonry { columns: 1; column-gap: 1.25rem; }
+@media (min-width: 640px) { .masonry { columns: 2; } }
+@media (min-width: 1024px) { .masonry { columns: 3; } }
+.masonry > * { break-inside: avoid; margin-bottom: 1.25rem; }
+
+/* Sticky search glass (originui search pattern) */
+.sticky-search {
+  position: sticky; top: 96px; z-index: 30;
+  background: rgba(255,255,255,.88); backdrop-filter: blur(14px);
+}
+@media (max-width: 640px) { .sticky-search { top: 84px; } }
+
+/* Nav link underline grow */
+.nav-link { position: relative; }
+.nav-link::after {
+  content: ""; position: absolute; left: 16px; right: 16px; bottom: 6px; height: 2px; border-radius: 2px;
+  background: var(--color-burgundy); transform: scaleX(0); transform-origin: left;
+  transition: transform .35s cubic-bezier(.22,1,.36,1);
+}
+.nav-link:hover::after { transform: scaleX(1); }

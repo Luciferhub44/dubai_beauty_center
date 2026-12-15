@@ -75,7 +75,7 @@ export default function Zabiegi() {
       </div>
 
       {/* Filters under the search */}
-      <div className="sticky top-16 z-30 -mx-4 mt-5 bg-ivory/92 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+      <div className="sticky top-[84px] z-30 -mx-4 mt-5 bg-ivory/92 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
           {cats.map((c) => (
             <button

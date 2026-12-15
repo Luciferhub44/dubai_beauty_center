@@ -35,7 +35,7 @@ export default function ResultsGallery() {
         ))}
       </div>
 
-      <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="masonry mt-6">
         {shown.map((r) => (
           <article key={r.title} className="lift group overflow-hidden rounded-[28px] bg-white shadow-lg shadow-espresso/5">
             <button onClick={() => setOpen(results.indexOf(r))} className="relative block aspect-[4/3] w-full overflow-hidden" aria-label={`Powiększ: ${r.title}`}>

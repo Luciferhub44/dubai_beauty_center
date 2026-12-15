@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CalendarCheck, Home, Images, Menu, MoonStar, Phone, ShoppingBag, LayoutGrid, Trash2, X } from "lucide-react";
+import { ArrowUp, CalendarCheck, Home, Images, Menu, MoonStar, Phone, ShoppingBag, LayoutGrid, Trash2, X } from "lucide-react";
 import { BOOKSY, INSTAGRAM, PHONE, PHONE_HREF, formatPLN, treatments } from "@/lib/data";
 
 export type PlanItem = { name: string; price: number; duration: string };
@@ -53,6 +53,8 @@ export function Header() {
   const [planCount, setPlanCount] = useState(0);
   const [planOpen, setPlanOpen] = useState(false);
   const [plan, setPlan] = useState<PlanItem[]>([]);
+  const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const sync = () => {
@@ -61,14 +63,23 @@ export function Header() {
       setPlanCount(p.length);
     };
     sync();
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(100, (y / max) * 100) : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("dbc-plan", sync);
-    return () => window.removeEventListener("dbc-plan", sync);
+    return () => { window.removeEventListener("dbc-plan", sync); window.removeEventListener("scroll", onScroll); };
   }, []);
 
   const total = plan.reduce((a, p) => a + p.price, 0);
 
   return (
     <>
+      <div className="scroll-progress" style={{ width: `${progress}%` }} aria-hidden />
       <div className="bg-espresso text-ivory text-center text-[11px] sm:text-xs font-semibold tracking-[0.14em] uppercase py-2 px-4">
         Mistrzyni świata · Jury międzynarodowe · ★ 4.9 w Booksy ·{" "}
         <a href={BOOKSY} target="_blank" rel="noreferrer" className="text-goldlight underline underline-offset-4">
@@ -76,7 +87,7 @@ export function Header() {
         </a>
       </div>
       <header className="sticky top-3 z-40 px-3 sm:px-6">
-        <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-full border border-espresso/10 bg-cream/85 py-2.5 pl-5 pr-2.5 shadow-lg shadow-espresso/10 backdrop-blur-xl">
+        <div className={`relative mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-full border border-espresso/10 pl-5 pr-2.5 backdrop-blur-xl transition-all duration-500 ${scrolled ? "bg-cream/95 py-1.5 shadow-xl shadow-espresso/15" : "bg-cream/85 py-2.5 shadow-lg shadow-espresso/10"}`}>
           <Logo />
           <nav className="hidden lg:flex items-center gap-0.5 text-[13px] font-semibold xl:gap-1 xl:text-sm" onMouseLeave={() => setMega(false)}>
             {nav.map(([label, href]) => (
@@ -84,7 +95,7 @@ export function Header() {
                 key={href}
                 href={href}
                 onMouseEnter={() => setMega(label === "Zabiegi")}
-                className={`rounded-full px-4 py-2.5 transition ${pathname.startsWith(href) ? "bg-espresso text-ivory" : "text-espresso/75 hover:bg-sand/70 hover:text-espresso"}`}
+                className={`nav-link rounded-full px-4 py-2.5 transition ${pathname.startsWith(href) ? "bg-espresso text-ivory" : "text-espresso/75 hover:bg-sand/70 hover:text-espresso"}`}
               >
                 {label}
               </Link>
@@ -274,6 +285,15 @@ export function Header() {
           </div>
         </nav>
       )}
+      {scrolled && !open && (
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Wróć na górę"
+          className="fixed bottom-28 right-4 z-40 grid size-12 place-items-center rounded-full bg-espresso text-ivory shadow-2xl shadow-espresso/30 transition hover:bg-burgundy lg:bottom-6 lg:right-6"
+        >
+          <ArrowUp className="size-5" />
+        </button>
+      )}
     </>
   );
 }
@@ -281,6 +301,18 @@ export function Header() {
 export function Footer() {
   return (
     <footer className="bg-espresso text-ivory mt-0 pb-32 lg:pb-0">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
+        <div className="flex flex-wrap items-center justify-between gap-5 rounded-[28px] bg-white/[0.06] px-6 py-6 ring-1 ring-white/10 sm:px-8">
+          <div>
+            <p className="font-display type-h3">Gotowa na swoją metamorfozę?</p>
+            <p className="mt-1 text-ivory/70">Konsultacja 120 zł. Plan zabiegów dobieramy do Twojej twarzy, nie do cudzego zdjęcia.</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a href={BOOKSY} target="_blank" rel="noreferrer" className="btn btn-light btn-sm">Umów wizytę · Booksy</a>
+            <a href={PHONE_HREF} className="btn btn-outline-light btn-sm">{PHONE}</a>
+          </div>
+        </div>
+      </div>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 grid gap-8 md:grid-cols-4">
         <div className="md:col-span-2">
           <Logo light />
@@ -312,7 +344,7 @@ export function Footer() {
         </div>
       </div>
       <div className="overflow-hidden px-4" aria-hidden>
-        <p className="font-display text-center text-[19vw] leading-[0.82] tracking-[0.08em] text-white/[0.07] select-none">DUBAI</p>
+        <p className="footer-wordmark font-display text-center text-[19vw] leading-[0.82] tracking-[0.08em] select-none">DUBAI</p>
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 text-xs text-ivory/50 flex flex-wrap gap-3 justify-between">

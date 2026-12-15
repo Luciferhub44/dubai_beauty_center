@@ -22,7 +22,7 @@ export default function Cennik() {
         </p>
       </div>
 
-      <label className="mt-10 flex max-w-2xl items-center gap-3 rounded-full border border-espresso/10 bg-white px-6 py-4 shadow-lg shadow-espresso/5">
+      <label className="sticky-search mt-10 flex max-w-2xl items-center gap-3 rounded-full border border-espresso/10 px-6 py-4 shadow-lg shadow-espresso/10">
         <Search className="size-5 text-espresso/40" />
         <input
           value={query}

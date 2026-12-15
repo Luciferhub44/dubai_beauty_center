@@ -21,7 +21,7 @@ export function Eyebrow({ children, light = false }: { children: React.ReactNode
 export function ServiceCard({ t, tall = false }: { t: Treatment; tall?: boolean }) {
   const [added, setAdded] = useState(false);
   return (
-    <article className={`lift group relative overflow-hidden rounded-[28px] bg-espresso text-ivory shadow-xl shadow-espresso/20 ${tall ? "min-h-[480px]" : "min-h-[440px]"} flex flex-col`}>
+    <article className={`spotlight lift group relative overflow-hidden rounded-[28px] bg-espresso text-ivory shadow-xl shadow-espresso/20 ${tall ? "min-h-[480px]" : "min-h-[440px]"} flex flex-col`}>
       <div className="absolute inset-0">
         <Image src={t.image} alt={t.name} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover object-center transition duration-700 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-b from-espresso/25 via-transparent to-espresso via-55%" />
