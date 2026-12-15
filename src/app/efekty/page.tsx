@@ -7,10 +7,10 @@ export const metadata = { title: "Efekty przed i po", description: "Prawdziwe ef
 
 export default function Efekty() {
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <Eyebrow>Efekty</Eyebrow>
       <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
-        <h1 className="font-display text-5xl sm:text-7xl leading-[0.98]">
+        <h1 className="font-display text-[42px] sm:text-6xl lg:text-7xl leading-[0.98]">
           Przed i po.<br /><span className="italic text-burgundy">Prawdziwa praca.</span>
         </h1>
         <p className="max-w-md text-espresso/70 leading-relaxed">

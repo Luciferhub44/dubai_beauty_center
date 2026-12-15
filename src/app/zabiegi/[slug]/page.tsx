@@ -27,7 +27,7 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
       <Link href="/zabiegi" className="text-sm font-bold text-burgundy">← Wszystkie zabiegi</Link>
       <div className="mt-6 grid gap-8 lg:grid-cols-2 items-start">
-        <div className="relative overflow-hidden rounded-[32px] min-h-[560px] lg:sticky lg:top-32">
+        <div className="relative overflow-hidden rounded-[32px] min-h-[420px] lg:min-h-[540px] lg:sticky lg:top-32">
           <Image src={t.image} alt={t.name} fill priority sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-espresso/20" />
           <div className="absolute top-5 left-5 flex gap-2">
@@ -89,7 +89,7 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
         </div>
       </div>
 
-      <section className="mt-20">
+      <section className="mt-12">
         <Eyebrow>Może Cię też zainteresować</Eyebrow>
         <h2 className="font-display mt-3 text-4xl sm:text-5xl">Powiązane zabiegi</h2>
         <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">

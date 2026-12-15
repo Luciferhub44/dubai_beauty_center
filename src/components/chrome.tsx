@@ -208,7 +208,7 @@ export function Header() {
 export function Footer() {
   return (
     <footer className="bg-espresso text-ivory mt-0 pb-24 sm:pb-0">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 grid gap-10 md:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 grid gap-8 md:grid-cols-4">
         <div className="md:col-span-2">
           <Logo light />
           <p className="mt-5 max-w-md text-ivory/70 leading-relaxed">

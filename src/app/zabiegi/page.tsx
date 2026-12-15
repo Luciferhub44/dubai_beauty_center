@@ -25,10 +25,10 @@ export default function Zabiegi() {
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <Eyebrow>Zabiegi</Eyebrow>
       <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
-        <h1 className="font-display text-5xl sm:text-7xl leading-[0.98] max-w-3xl">
+        <h1 className="font-display text-[42px] sm:text-6xl lg:text-7xl leading-[0.98] max-w-3xl">
           Wybierz efekt.<br /><span className="italic text-burgundy">My dobierzemy technikę.</span>
         </h1>
         <p className="max-w-md text-espresso/70 leading-relaxed">
@@ -53,7 +53,7 @@ export default function Zabiegi() {
               <button
                 key={c}
                 onClick={() => setCat(c)}
-                className={`shrink-0 rounded-full px-5 py-3 text-sm font-bold transition ${cat === c ? "bg-espresso text-ivory" : "bg-white hover:bg-sand"}`}
+                className={`shrink-0 whitespace-nowrap rounded-full px-5 py-3 text-sm font-bold transition ${cat === c ? "bg-espresso text-ivory" : "bg-white hover:bg-sand"}`}
               >
                 {c}
               </button>
@@ -74,7 +74,7 @@ export default function Zabiegi() {
         </p>
       )}
 
-      <section className="mt-20">
+      <section className="mt-12">
         <Eyebrow>Pełna oferta</Eyebrow>
         <h2 className="font-display mt-3 text-4xl sm:text-5xl">Wszystkie usługi i ceny</h2>
         <p className="mt-3 text-espresso/65">Ceny z Booksy, gabinet Owińska. Przycisk + dodaje usługę do planu wizyty.</p>

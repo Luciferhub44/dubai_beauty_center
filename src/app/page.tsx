@@ -20,18 +20,18 @@ export default function Home() {
   return (
     <>
       {/* HERO, DermaCare bento, Dubai identity */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
         <div className="grid gap-4 lg:grid-cols-12">
-          <div className="relative overflow-hidden rounded-[32px] bg-espresso text-ivory lg:col-span-8 min-h-[620px] flex flex-col">
+          <div className="relative overflow-hidden rounded-[32px] bg-espresso text-ivory lg:col-span-8 min-h-[520px] lg:min-h-[580px] flex flex-col">
             <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/service_photos/900e1f4204684eedb351da6adb030669.jpeg" alt="Dubai Beauty Center, medycyna estetyczna" fill priority sizes="(max-width:1024px) 100vw, 66vw" className="object-cover object-[78%_center] opacity-90" />
             <div className="absolute inset-0 bg-gradient-to-r from-espresso via-espresso/72 to-transparent" />
-            <div className="relative p-7 sm:p-12 flex flex-col h-full rise">
+            <div className="relative p-6 sm:p-10 flex flex-col h-full rise">
               <div className="flex flex-wrap gap-2">
                 {["Mistrzyni Polski i Świata", "Międzynarodowe jury", "Dubai Academy"].map((t) => (
                   <span key={t} className="rounded-full bg-white/15 px-4 py-2 text-xs font-bold backdrop-blur">{t}</span>
                 ))}
               </div>
-              <h1 className="font-display mt-auto max-w-2xl text-[44px] sm:text-6xl lg:text-[76px] leading-[0.98] font-medium">
+              <h1 className="font-display mt-auto max-w-2xl text-[40px] sm:text-6xl lg:text-[72px] leading-[0.98] font-medium">
                 Piękno klasy
                 <span className="block italic text-goldlight">mistrzowskiej.</span>
               </h1>
@@ -54,7 +54,7 @@ export default function Home() {
           </div>
 
           <div className="grid gap-4 lg:col-span-4">
-            <div className="relative overflow-hidden rounded-[32px] min-h-[300px]">
+            <div className="relative overflow-hidden rounded-[32px] min-h-[260px]">
               <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/inspiration/30f49ca5cce945eeb99d0f000b8240-dubai-beauty-center-inspiration-7ba4f66a7fab4c098a5e25e89ca92d-booksy.jpeg" alt="Ewelina Rybarczyk, właścicielka Dubai Beauty Center" fill sizes="(max-width:1024px) 100vw, 33vw" className="object-cover object-top" />
               <div className="absolute inset-0 bg-gradient-to-t from-espresso/85 via-transparent to-transparent" />
               <div className="absolute bottom-0 p-6 text-ivory">
@@ -76,7 +76,7 @@ export default function Home() {
       </section>
 
       {/* MARQUEE */}
-      <div className="mt-8 overflow-hidden border-y border-espresso/10 bg-cream py-4">
+      <div className="mt-5 overflow-hidden border-y border-espresso/10 bg-cream py-3">
         <div className="flex w-max animate-marquee gap-0">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex shrink-0 items-center">
@@ -91,7 +91,7 @@ export default function Home() {
       </div>
 
       {/* CONCERNS BENTO */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <Eyebrow>Od czego zaczynamy</Eyebrow>
@@ -105,7 +105,7 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-4 auto-rows-[220px]">
+        <div className="mt-10 grid gap-4 md:grid-cols-4 auto-rows-[190px]">
           {[
             { title: "Usta", sub: "Modelowanie na płasko · od 950 zł", img: "https://d375139ucebi94.cloudfront.net/region2/pl/223155/service_photos/939c1eb945e64bae9c3e69a2d06b99d1.jpeg", href: "/zabiegi/modelowanie-ust", span: "md:col-span-2 md:row-span-2" },
             { title: "Owal i żuchwa", sub: "Wolumetria · Efekt Jolie", img: "https://d375139ucebi94.cloudfront.net/region2/pl/225365/service_photos/7da53c1fce374ff4bcb3da3cc5f4030c.jpeg", href: "/zabiegi/efekt-jolie", span: "md:col-span-2" },
@@ -129,7 +129,7 @@ export default function Home() {
 
       {/* FEATURED TREATMENTS */}
       <section className="bg-cream border-y border-espresso/10">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <Eyebrow>Najczęściej wybierane</Eyebrow>
@@ -149,8 +149,8 @@ export default function Home() {
       </section>
 
       {/* RESULTS PREVIEW */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <div className="grid gap-10 lg:grid-cols-12 items-start">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div className="grid gap-8 lg:grid-cols-12 items-start">
           <div className="lg:col-span-4 lg:sticky lg:top-32">
             <Eyebrow>Efekty</Eyebrow>
             <h2 className="font-display mt-4 text-4xl sm:text-5xl leading-[1.05]">Przed i po.<br /><span className="italic text-burgundy">Bez filtrów.</span></h2>
@@ -183,7 +183,7 @@ export default function Home() {
 
       {/* OWNER + AWARDS */}
       <section className="bg-espresso text-ivory">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid gap-12 lg:grid-cols-2 items-center">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14 grid gap-12 lg:grid-cols-2 items-center">
           <div className="relative">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[32px]">
               <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/inspiration/30f49ca5cce945eeb99d0f000b8240-dubai-beauty-center-inspiration-7ba4f66a7fab4c098a5e25e89ca92d-booksy.jpeg" alt="Ewelina Rybarczyk" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover object-top" />
@@ -226,9 +226,9 @@ export default function Home() {
       </section>
 
       {/* TRAINING TEASER */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <div className="overflow-hidden rounded-[32px] bg-sand/70 grid lg:grid-cols-2">
-          <div className="p-8 sm:p-12">
+          <div className="p-6 sm:p-10">
             <Eyebrow>Dubai Academy · Szkolenia</Eyebrow>
             <h2 className="font-display mt-4 text-4xl sm:text-5xl leading-[1.05]">
               Jednodniowe warsztaty nie zrobią z Ciebie zabiegowca.
@@ -244,14 +244,14 @@ export default function Home() {
             </div>
             <div className="mt-8"><ArrowLink href="/szkolenia">Zobacz ofertę szkoleń</ArrowLink></div>
           </div>
-          <div className="relative min-h-[360px]">
+          <div className="relative min-h-[300px]">
             <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/logo/78b535359c0e4a88bb6bfcc1dcebf4-dubai-beauty-center-logo-ed1ca717665a485db839d654c3eb61-booksy.jpeg" alt="Dubai Beauty Center" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover object-top" />
           </div>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-20 sm:pb-28 grid gap-10 lg:grid-cols-12">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-10 sm:pb-14 grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Eyebrow>FAQ</Eyebrow>
           <h2 className="font-display mt-4 text-4xl sm:text-5xl leading-[1.05]">Pytania, które słyszymy najczęściej</h2>
@@ -275,7 +275,7 @@ export default function Home() {
         <div className="relative overflow-hidden rounded-[36px] bg-burgundy text-ivory">
           <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/logo/78b535359c0e4a88bb6bfcc1dcebf4-dubai-beauty-center-logo-ed1ca717665a485db839d654c3eb61-booksy.jpeg" alt="" fill sizes="100vw" className="object-cover object-[82%_18%] opacity-40" />
           <div className="absolute inset-0 bg-gradient-to-r from-burgundy via-burgundy/85 to-transparent" />
-          <div className="relative p-8 sm:p-14 max-w-2xl">
+          <div className="relative p-6 sm:p-10 max-w-2xl">
             <Eyebrow light>Zacznij od konsultacji</Eyebrow>
             <h2 className="font-display mt-4 text-4xl sm:text-6xl leading-[1.02]">Twoja twarz. Plan mistrzyni.</h2>
             <p className="mt-5 text-lg text-ivory/85 leading-relaxed">

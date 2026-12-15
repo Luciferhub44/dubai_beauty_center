@@ -8,13 +8,13 @@ export const metadata = { title: "Szkolenia Dubai Academy", description: "Szkoł
 export default function Szkolenia() {
   const wa = `https://wa.me/48504590551?text=${encodeURIComponent("Dzień dobry, interesują mnie szkolenia Dubai Academy. Proszę o szczegóły i najbliższe terminy.")}`;
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <div className="relative overflow-hidden rounded-[36px] bg-espresso text-ivory">
         <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/inspiration/30f49ca5cce945eeb99d0f000b8240-dubai-beauty-center-inspiration-7ba4f66a7fab4c098a5e25e89ca92d-booksy.jpeg" alt="Ewelina Rybarczyk, trenerka Dubai Academy" fill priority sizes="100vw" className="object-cover object-[78%_15%] opacity-95" />
         <div className="absolute inset-0 bg-gradient-to-r from-espresso via-espresso/72 to-espresso/10" />
-        <div className="relative max-w-3xl p-8 sm:p-14">
+        <div className="relative max-w-3xl p-6 sm:p-10">
           <Eyebrow light>Dubai Academy · Poznań</Eyebrow>
-          <h1 className="font-display mt-4 text-5xl sm:text-7xl leading-[0.98]">
+          <h1 className="font-display mt-4 text-[42px] sm:text-6xl lg:text-7xl leading-[0.98]">
             Ucz się od osoby, która <span className="italic text-goldlight">wygrywa mistrzostwa.</span>
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-ivory/85">
@@ -31,7 +31,7 @@ export default function Szkolenia() {
         </div>
       </div>
 
-      <section className="mt-16 grid gap-10 lg:grid-cols-12">
+      <section className="mt-10 grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Eyebrow>Oferta szkoleniowa</Eyebrow>
           <h2 className="font-display mt-4 text-4xl sm:text-5xl leading-[1.05]">Tematy, które budują zabiegowca</h2>
@@ -50,7 +50,7 @@ export default function Szkolenia() {
         </div>
       </section>
 
-      <section className="mt-16 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+      <section className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
         {[
           { icon: BookOpenCheck, title: "Kompleksowo, nie jednodniowo", text: "Techniki, anatomia, przepisy i przygotowanie do samodzielnej pracy w gabinecie." },
           { icon: ShieldAlert, title: "Powikłania bez tabu", text: "Pierwsza pomoc, hialuronidaza i procedury bezpieczeństwa jako osobny, obowiązkowy temat." },
@@ -65,8 +65,8 @@ export default function Szkolenia() {
         ))}
       </section>
 
-      <section className="mt-16 overflow-hidden rounded-[32px] bg-burgundy text-ivory grid lg:grid-cols-2">
-        <div className="p-8 sm:p-12">
+      <section className="mt-10 overflow-hidden rounded-[32px] bg-burgundy text-ivory grid lg:grid-cols-2">
+        <div className="p-6 sm:p-10">
           <BadgeCheck className="size-9 text-goldlight" />
           <h2 className="font-display mt-4 text-4xl sm:text-5xl leading-[1.05]">Chcesz dołączyć do kolejnej edycji?</h2>
           <p className="mt-4 text-ivory/85 leading-relaxed">
@@ -78,7 +78,7 @@ export default function Szkolenia() {
             <a href={PHONE_HREF} className="rounded-full border border-white/40 px-7 py-4 font-bold">Zadzwoń: {PHONE}</a>
           </div>
         </div>
-        <div className="relative min-h-[340px]">
+        <div className="relative min-h-[280px]">
           <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/service_photos/9d6581a769fd498eb89c4ccff1aa9ed1.jpeg" alt="Praktyka zabiegowa, modelowanie ust" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
         </div>
       </section>

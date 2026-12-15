@@ -21,7 +21,7 @@ export function Eyebrow({ children, light = false }: { children: React.ReactNode
 export function ServiceCard({ t, tall = false }: { t: Treatment; tall?: boolean }) {
   const [added, setAdded] = useState(false);
   return (
-    <article className={`group relative overflow-hidden rounded-[28px] bg-espresso text-ivory shadow-xl shadow-espresso/20 ${tall ? "min-h-[560px]" : "min-h-[500px]"} flex flex-col`}>
+    <article className={`group relative overflow-hidden rounded-[28px] bg-espresso text-ivory shadow-xl shadow-espresso/20 ${tall ? "min-h-[480px]" : "min-h-[440px]"} flex flex-col`}>
       <div className="absolute inset-0">
         <Image src={t.image} alt={t.name} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover object-center transition duration-700 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-b from-espresso/25 via-transparent to-espresso via-55%" />
@@ -41,7 +41,7 @@ export function ServiceCard({ t, tall = false }: { t: Treatment; tall?: boolean 
         </span>
       </div>
 
-      <div className="relative mt-auto p-6 pt-40">
+      <div className="relative mt-auto p-5 pt-20">
         <div className="mb-4 flex justify-center gap-1.5" aria-hidden>
           <span className="h-1.5 w-5 rounded-full bg-white" />
           <span className="size-1.5 rounded-full bg-white/50" />
@@ -49,7 +49,7 @@ export function ServiceCard({ t, tall = false }: { t: Treatment; tall?: boolean 
           <span className="size-1.5 rounded-full bg-white/50" />
         </div>
         <Link href={`/zabiegi/${t.slug}`}>
-          <h3 className="font-display text-[30px] leading-[1.08] font-medium">{t.headline}</h3>
+          <h3 className="font-display text-[28px] leading-[1.05]">{t.headline}</h3>
         </Link>
         <p className="mt-2.5 text-sm leading-relaxed text-ivory/80 line-clamp-2">{t.description}</p>
         <div className="mt-4 flex items-end justify-between gap-3">

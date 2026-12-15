@@ -11,7 +11,7 @@ Built from live research on @dubai_beauty_center (pinned posts incl. the 11-slid
 - Next.js (App Router) + TypeScript
 - Tailwind CSS v4
 - lucide-react icons
-- Veroland display font (CDNFonts) with Fraunces fallback for Polish diacritics, Manrope body
+- Fraunces variable family throughout: display cut (opsz large, SOFT 40, WONK 1, weight 600) for headings, text cut (opsz small, SOFT 100, WONK 0, weight 420) for body
 
 ## Pages
 

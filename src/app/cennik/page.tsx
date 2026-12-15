@@ -10,10 +10,10 @@ export default function Cennik() {
   const [query, setQuery] = useState("");
   const total = categories.reduce((a, c) => a + c.services.length, 0);
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <Eyebrow>Cennik · Booksy</Eyebrow>
       <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
-        <h1 className="font-display text-5xl sm:text-7xl leading-[0.98]">
+        <h1 className="font-display text-[42px] sm:text-6xl lg:text-7xl leading-[0.98]">
           Ceny bez<br /><span className="italic text-burgundy">gwiazdek.</span>
         </h1>
         <p className="max-w-md text-espresso/70 leading-relaxed">
@@ -32,7 +32,7 @@ export default function Cennik() {
         />
       </label>
 
-      <div className="mt-12 space-y-14">
+      <div className="mt-12 space-y-10">
         {categories.map((c) => {
           const rows = c.services.filter((s) => s.name.toLowerCase().includes(query.toLowerCase()));
           if (!rows.length) return null;
@@ -68,7 +68,7 @@ export default function Cennik() {
         })}
       </div>
 
-      <div className="mt-16 rounded-[32px] bg-espresso p-8 sm:p-12 text-ivory flex flex-wrap items-center justify-between gap-6">
+      <div className="mt-10 rounded-[32px] bg-espresso p-8 sm:p-12 text-ivory flex flex-wrap items-center justify-between gap-6">
         <div>
           <h2 className="font-display text-3xl sm:text-4xl">Nie wiesz, co wybrać?</h2>
           <p className="mt-2 text-ivory/75">Konsultacja 120 zł. Plan, cena i termin w 30 minut.</p>

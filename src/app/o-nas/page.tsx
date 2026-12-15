@@ -7,11 +7,11 @@ export const metadata = { title: "O nas, Ewelina Rybarczyk", description: "Eweli
 
 export default function ONas() {
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-      <div className="grid gap-10 lg:grid-cols-2 items-center">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div className="grid gap-8 lg:grid-cols-2 items-center">
         <div>
           <Eyebrow>About me · O mnie</Eyebrow>
-          <h1 className="font-display mt-4 text-5xl sm:text-7xl leading-[0.98]">
+          <h1 className="font-display mt-4 text-[42px] sm:text-6xl lg:text-7xl leading-[0.98]">
             Ewelina<br /><span className="italic text-burgundy">Rybarczyk</span>
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-espresso/78">
@@ -42,7 +42,7 @@ export default function ONas() {
         </div>
       </div>
 
-      <section className="mt-20 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+      <section className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
         {[
           { icon: Trophy, title: "Mistrzyni świata", text: "1. miejsce w wolumetrii męskiej na Mistrzostwach Świata, Warszawa 2024." },
           { icon: Award, title: "Podium w Polsce", text: "2. miejsce w wolumetrii i 3. w Russian Lips, kategoria Grandmaster, 2024." },
@@ -57,7 +57,7 @@ export default function ONas() {
         ))}
       </section>
 
-      <section className="mt-20 grid gap-10 lg:grid-cols-12">
+      <section className="mt-12 grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Eyebrow>Filozofia pracy</Eyebrow>
           <h2 className="font-display mt-4 text-4xl sm:text-5xl leading-[1.05]">

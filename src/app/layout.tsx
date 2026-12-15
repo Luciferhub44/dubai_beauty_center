@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Fraunces } from "next/font/google";
 import "./globals.css";
 import { Footer, Header } from "@/components/chrome";
 
+// One family, two cuts: display headings use the large optical size with
+// SOFT 40 / WONK 1, body text uses the small optical size with SOFT 100 /
+// WONK 0. Axis settings live in globals.css.
 const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
-});
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin", "latin-ext"],
+  axes: ["opsz", "SOFT", "WONK"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -50,7 +50,7 @@ const schema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pl" className={`${fraunces.variable} ${manrope.variable} h-full antialiased`}>
+    <html lang="pl" className={`${fraunces.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         <Header />

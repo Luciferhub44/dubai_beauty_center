@@ -30,9 +30,9 @@ const locations = [
 
 export default function Kontakt() {
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <Eyebrow>Kontakt</Eyebrow>
-      <h1 className="font-display mt-4 text-5xl sm:text-7xl leading-[0.98]">
+      <h1 className="font-display mt-4 text-[42px] sm:text-6xl lg:text-7xl leading-[0.98]">
         Poznań. Wągrowiec.<br /><span className="italic text-burgundy">Miami.</span>
       </h1>
       <p className="mt-5 max-w-2xl text-lg leading-relaxed text-espresso/72">
