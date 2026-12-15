@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Plus, Search } from "lucide-react";
+import { Plus, Search, X } from "lucide-react";
 import { Eyebrow, ServiceCard } from "@/components/cards";
 import { addToPlan } from "@/components/chrome";
 import { categories, formatPLN, treatments } from "@/lib/data";
@@ -37,33 +37,63 @@ export default function Zabiegi() {
         </p>
       </div>
 
-      <div className="sticky top-16 z-30 mt-10 rounded-[24px] border border-espresso/10 bg-cream p-3 backdrop-blur-xl shadow-lg shadow-espresso/5">
-        <div className="flex flex-col gap-3 md:flex-row md:items-center">
-          <label className="flex flex-1 items-center gap-3 rounded-full bg-white px-5 py-3.5">
-            <Search className="size-5 text-espresso/40" />
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Szukaj: usta, BTX, lifting, egzosomy…"
-              className="w-full bg-transparent font-semibold outline-none placeholder:text-espresso/60"
-            />
-          </label>
-          <div className="flex gap-2 overflow-x-auto no-scrollbar">
-            {cats.map((c) => (
-              <button
-                key={c}
-                onClick={() => setCat(c)}
-                className={`shrink-0 whitespace-nowrap rounded-full px-5 py-3 text-sm font-bold transition ${cat === c ? "bg-espresso text-ivory" : "bg-white hover:bg-sand"}`}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
+      {/* Hero search */}
+      <div className="mt-8">
+        <label className="flex items-center gap-4 rounded-full border border-espresso/10 bg-white py-2 pl-7 pr-2 shadow-xl shadow-espresso/10 transition focus-within:border-burgundy/40 focus-within:shadow-espresso/15">
+          <Search className="size-6 shrink-0 text-burgundy" />
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Czego szukasz? Usta, BTX, lifting, egzosomy…"
+            className="w-full bg-transparent py-3.5 text-lg font-semibold outline-none placeholder:font-normal placeholder:text-espresso/45 sm:text-xl"
+            aria-label="Szukaj zabiegu lub usługi"
+          />
+          {query ? (
+            <button
+              onClick={() => setQuery("")}
+              className="grid size-11 shrink-0 place-items-center rounded-full bg-ivory transition hover:bg-sand"
+              aria-label="Wyczyść wyszukiwanie"
+            >
+              <X className="size-5" />
+            </button>
+          ) : (
+            <span className="hidden shrink-0 rounded-full bg-espresso px-6 py-3.5 font-bold text-ivory sm:block">Szukaj</span>
+          )}
+        </label>
+        <div className="mt-3 flex flex-wrap items-center gap-2 px-2 text-sm text-espresso/60">
+          <span className="font-semibold">Popularne:</span>
+          {["Usta", "BTX", "Wolumetria", "Lifting", "Egzosomy", "HIFU"].map((term) => (
+            <button
+              key={term}
+              onClick={() => setQuery(term)}
+              className="rounded-full border border-espresso/15 px-3.5 py-1 font-semibold transition hover:border-burgundy hover:text-burgundy"
+            >
+              {term}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Filters under the search */}
+      <div className="sticky top-16 z-30 -mx-4 mt-5 bg-ivory/92 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          {cats.map((c) => (
+            <button
+              key={c}
+              onClick={() => setCat(c)}
+              className={`shrink-0 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-bold transition ${cat === c ? "bg-espresso text-ivory" : "bg-white text-espresso/75 ring-1 ring-espresso/10 hover:bg-sand hover:text-espresso"}`}
+            >
+              {c}
+            </button>
+          ))}
+          <span className="ml-auto hidden shrink-0 pl-4 text-sm font-semibold text-espresso/55 md:block">
+            {shown.length} {shown.length === 1 ? "zabieg" : "zabiegów"} · {priceRows.length} usług
+          </span>
         </div>
       </div>
 
       {shown.length > 0 ? (
-        <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {shown.map((t) => (
             <ServiceCard key={t.slug} t={t} />
           ))}
