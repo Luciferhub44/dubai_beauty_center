@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { BadgeCheck, BookOpenCheck, BriefcaseBusiness, ShieldAlert, Users } from "lucide-react";
 import { Eyebrow, GhostLink } from "@/components/cards";
+import TrainingFunnel from "@/components/training-funnel";
 import { INSTAGRAM_OWNER, PHONE, PHONE_HREF, trainingTopics } from "@/lib/data";
 
 export const metadata = { title: "Szkolenia Dubai Academy", description: "Szkoła medycyny estetycznej w Poznaniu: wolumetria, usta, BTX bez schematu, stymulatory, powikłania i biznes gabinetu." };
@@ -22,12 +23,12 @@ export default function Szkolenia() {
             mistrzynię Polski i świata, międzynarodowe jury i właścicielkę gabinetów w Polsce oraz Miami.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={wa} target="_blank" rel="noreferrer" className="rounded-full bg-white px-7 py-4 font-bold text-espresso hover:bg-goldlight transition">
-              Zapytaj o terminy
+            <a href="#aplikacja" className="rounded-full bg-white px-7 py-4 font-bold text-espresso hover:bg-goldlight transition">
+              Sprawdź kwalifikację
             </a>
             <GhostLink href={INSTAGRAM_OWNER} light>Zobacz na Instagramie</GhostLink>
           </div>
-          <p className="mt-5 text-sm text-ivory/70">Możliwe dofinansowanie szkoleń dla firm. Szczegóły i ceny ustalamy indywidualnie.</p>
+          <p className="mt-5 text-sm text-ivory/70">Możliwe dofinansowanie szkoleń dla firm. Zgłoszenie zajmuje 2 minuty, szczegóły i ceny ustalamy po kwalifikacji.</p>
         </div>
       </div>
 
@@ -50,36 +51,47 @@ export default function Szkolenia() {
         </div>
       </section>
 
-      <section className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+      <section className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
           { icon: BookOpenCheck, title: "Kompleksowo, nie jednodniowo", text: "Techniki, anatomia, przepisy i przygotowanie do samodzielnej pracy w gabinecie." },
           { icon: ShieldAlert, title: "Powikłania bez tabu", text: "Pierwsza pomoc, hialuronidaza i procedury bezpieczeństwa jako osobny, obowiązkowy temat." },
           { icon: BriefcaseBusiness, title: "Biznes gabinetu", text: "Marka osobista, oferta, ceny i pozyskiwanie klientek, wiedza właścicielki 3 gabinetów." },
           { icon: Users, title: "Praktyka pod okiem mistrzyni", text: "Korekta ręki i decyzji zabiegowych przez osobę z podium mistrzostw świata." },
         ].map((c) => (
-          <div key={c.title} className="rounded-[28px] bg-white p-7 shadow-lg shadow-espresso/5">
-            <c.icon className="size-8 text-burgundy" />
+          <div key={c.title} className="rounded-[28px] bg-white p-6 shadow-lg shadow-espresso/5">
+            <span className="grid size-12 place-items-center rounded-full bg-cream"><c.icon className="size-6 text-burgundy" /></span>
             <h2 className="font-display text-2xl mt-4">{c.title}</h2>
             <p className="mt-2 leading-relaxed text-espresso/70">{c.text}</p>
           </div>
         ))}
       </section>
 
-      <section className="mt-10 overflow-hidden rounded-[32px] bg-burgundy text-ivory grid lg:grid-cols-2">
-        <div className="p-6 sm:p-10">
-          <BadgeCheck className="size-9 text-goldlight" />
-          <h2 className="font-display mt-4 text-4xl sm:text-5xl leading-[1.05]">Chcesz dołączyć do kolejnej edycji?</h2>
-          <p className="mt-4 text-ivory/85 leading-relaxed">
-            Napisz, na jakim jesteś etapie i który temat Cię interesuje. Odeślemy program, terminy,
-            cenę i informacje o dofinansowaniu dla firm.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a href={wa} target="_blank" rel="noreferrer" className="rounded-full bg-white px-7 py-4 font-bold text-espresso">Napisz na WhatsApp</a>
-            <a href={PHONE_HREF} className="rounded-full border border-white/40 px-7 py-4 font-bold">Zadzwoń: {PHONE}</a>
+      <section id="aplikacja" className="mt-10 scroll-mt-24 overflow-hidden rounded-[36px] bg-burgundy text-ivory">
+        <div className="grid lg:grid-cols-12">
+          <div className="p-6 sm:p-10 lg:col-span-5">
+            <BadgeCheck className="size-9 text-goldlight" />
+            <h2 className="font-display mt-4 text-4xl sm:text-5xl leading-[1.05]">Aplikuj do Dubai Academy</h2>
+            <p className="mt-4 leading-relaxed text-ivory/85">
+              Nie przyjmujemy zgłoszeń w ciemno. Odpowiedz na 6 krótkich pytań, a system oceni,
+              który poziom szkolenia pasuje do Twojego zawodu i doświadczenia. Dopiero potem
+              wysyłasz zgłoszenie i rozmawiasz z nami o terminach.
+            </p>
+            <ul className="mt-6 space-y-3 text-ivory/90">
+              {["Kwalifikacja w 2 minuty, bez zobowiązań", "Program i cena dobrane do Twojego poziomu", "Informacja o dofinansowaniu dla firm", "Priorytetowy kontakt dla doświadczonych zabiegowców"].map((li) => (
+                <li key={li} className="flex gap-3"><BadgeCheck className="mt-0.5 size-5 shrink-0 text-goldlight" />{li}</li>
+              ))}
+            </ul>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href={wa} target="_blank" rel="noreferrer" className="rounded-full border border-white/40 px-6 py-3.5 font-bold transition hover:bg-white hover:text-espresso">WhatsApp</a>
+              <a href={PHONE_HREF} className="rounded-full border border-white/40 px-6 py-3.5 font-bold transition hover:bg-white hover:text-espresso">Zadzwoń: {PHONE}</a>
+            </div>
+            <div className="relative mt-8 hidden min-h-[220px] overflow-hidden rounded-[28px] lg:block">
+              <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/service_photos/9d6581a769fd498eb89c4ccff1aa9ed1.jpeg" alt="Praktyka zabiegowa, modelowanie ust" fill sizes="40vw" className="object-cover" />
+            </div>
           </div>
-        </div>
-        <div className="relative min-h-[280px]">
-          <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/service_photos/9d6581a769fd498eb89c4ccff1aa9ed1.jpeg" alt="Praktyka zabiegowa, modelowanie ust" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
+          <div className="p-4 sm:p-6 lg:col-span-7 lg:pl-0">
+            <TrainingFunnel />
+          </div>
         </div>
       </section>
     </div>
