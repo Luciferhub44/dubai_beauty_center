@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, Award, CalendarCheck, MapPin, Star, Trophy } from "lucide-react";
 import { ArrowLink, Eyebrow, GhostLink, ServiceCard } from "@/components/cards";
 import TreatmentQuiz from "@/components/treatment-quiz";
+import Reviews from "@/components/reviews";
 import Reveal from "@/components/reveal";
 import { BOOKSY, INSTAGRAM, awards, faqs, results, treatments, trainingTopics } from "@/lib/data";
 
@@ -259,6 +260,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Reviews limit={6} />
 
       {/* FAQ */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-10 sm:pb-14 grid gap-8 lg:grid-cols-12">

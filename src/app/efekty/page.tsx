@@ -2,6 +2,7 @@ import { ShieldCheck } from "lucide-react";
 import { ArrowLink, Eyebrow, GhostLink } from "@/components/cards";
 import { BOOKSY, INSTAGRAM } from "@/lib/data";
 import ResultsGallery from "@/components/results-gallery";
+import Reviews from "@/components/reviews";
 
 export const metadata = { title: "Efekty przed i po", description: "Prawdziwe efekty zabiegów Dubai Beauty Center: wolumetria, usta, kontur żuchwy i regeneracja skóry." };
 
@@ -37,7 +38,8 @@ export default function Efekty() {
         </div>
       </div>
 
-      <p className="mt-8 text-sm text-espresso/68">
+      <div className="-mx-4 sm:-mx-6 lg:-mx-8"><Reviews limit={9} /></div>
+      <p className="mt-2 text-sm text-espresso/68">
         Efekty zabiegów są indywidualne i zależą m.in. od anatomii, jakości skóry oraz pielęgnacji po zabiegu.
         Więcej prac: <a className="font-bold text-burgundy underline" href={INSTAGRAM} target="_blank" rel="noreferrer">@dubai_beauty_center</a>
       </p>
