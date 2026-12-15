@@ -32,17 +32,21 @@ export default function Cennik() {
         />
       </label>
 
-      <div className="mt-12 space-y-10">
-        {categories.map((c) => {
+      <div className="mt-10 space-y-4">
+        {categories.map((c, ci) => {
           const rows = c.services.filter((s) => s.name.toLowerCase().includes(query.toLowerCase()));
           if (!rows.length) return null;
           return (
-            <section key={c.id} id={c.id}>
-              <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+            <details key={c.id} id={c.id} open={query !== "" || ci === 0} className="group rounded-[28px] bg-cream px-6 py-2 sm:px-8">
+              <summary className="flex cursor-pointer list-none flex-wrap items-baseline gap-x-5 gap-y-1 py-5">
                 <h2 className="font-display type-h3">{c.name}</h2>
                 <p className="text-espresso/70">{c.tagline}</p>
-              </div>
-              <div className="mt-5 grid gap-x-12 lg:grid-cols-2">
+                <span className="ml-auto flex items-center gap-3 text-sm font-bold text-burgundy">
+                  {rows.length} usług
+                  <span className="grid size-9 place-items-center rounded-full border border-espresso/15 text-xl transition group-open:rotate-45">+</span>
+                </span>
+              </summary>
+              <div className="grid gap-x-12 pb-4 lg:grid-cols-2">
                 {rows.map((s) => (
                   <div key={s.name} className="flex items-center justify-between gap-4 border-b border-espresso/10 py-4">
                     <div>
@@ -63,17 +67,17 @@ export default function Cennik() {
                   </div>
                 ))}
               </div>
-            </section>
+            </details>
           );
         })}
       </div>
 
-      <div className="mt-10 rounded-[32px] bg-espresso p-8 sm:p-12 text-ivory flex flex-wrap items-center justify-between gap-6">
+      <div className="mt-10 rounded-[32px] bg-espresso p-7 sm:p-10 text-ivory flex flex-wrap items-center justify-between gap-6">
         <div>
           <h2 className="font-display type-h3">Nie wiesz, co wybrać?</h2>
           <p className="mt-2 text-ivory/75">Konsultacja 120 zł. Plan, cena i termin w 30 minut.</p>
         </div>
-        <a href={BOOKSY} target="_blank" rel="noreferrer" className="rounded-full bg-white px-7 py-4 font-bold text-espresso hover:bg-goldlight transition">
+        <a href={BOOKSY} target="_blank" rel="noreferrer" className="btn btn-light">
           Umów konsultację
         </a>
       </div>

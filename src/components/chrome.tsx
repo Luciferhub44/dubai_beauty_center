@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CalendarCheck, Menu, MoonStar, Phone, ShoppingBag, Trash2, X } from "lucide-react";
-import { BOOKSY, INSTAGRAM, PHONE, PHONE_HREF, formatPLN } from "@/lib/data";
+import { BOOKSY, INSTAGRAM, PHONE, PHONE_HREF, formatPLN, treatments } from "@/lib/data";
 
 export type PlanItem = { name: string; price: number; duration: string };
 const KEY = "dbc-plan";
@@ -49,6 +49,7 @@ export function Logo({ light = false }: { light?: boolean }) {
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [mega, setMega] = useState(false);
   const [planCount, setPlanCount] = useState(0);
   const [planOpen, setPlanOpen] = useState(false);
   const [plan, setPlan] = useState<PlanItem[]>([]);
@@ -69,24 +70,38 @@ export function Header() {
   return (
     <>
       <div className="bg-espresso text-ivory text-center text-[11px] sm:text-xs font-semibold tracking-[0.14em] uppercase py-2 px-4">
-        Mistrzyni Polski i Świata · Poznań, Wągrowiec, Miami ·{" "}
+        Mistrzyni świata · Jury międzynarodowe · ★ 4.9 w Booksy ·{" "}
         <a href={BOOKSY} target="_blank" rel="noreferrer" className="text-goldlight underline underline-offset-4">
-          Umów wizytę w Booksy
+          Umów wizytę
         </a>
       </div>
-      <header className="sticky top-0 z-40 border-b border-espresso/10 bg-ivory/90 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+      <header className="sticky top-3 z-40 px-3 sm:px-6">
+        <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-full border border-espresso/10 bg-cream/85 py-2.5 pl-5 pr-2.5 shadow-lg shadow-espresso/10 backdrop-blur-xl">
           <Logo />
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-semibold">
+          <nav className="hidden lg:flex items-center gap-1 text-sm font-semibold" onMouseLeave={() => setMega(false)}>
             {nav.map(([label, href]) => (
               <Link
                 key={href}
                 href={href}
-                className={pathname.startsWith(href) ? "text-burgundy" : "text-espresso/75 hover:text-espresso"}
+                onMouseEnter={() => setMega(label === "Zabiegi")}
+                className={`rounded-full px-4 py-2.5 transition ${pathname.startsWith(href) ? "bg-espresso text-ivory" : "text-espresso/75 hover:bg-sand/70 hover:text-espresso"}`}
               >
                 {label}
               </Link>
             ))}
+            {mega && (
+              <div className="absolute inset-x-4 top-full mt-3 grid grid-cols-3 gap-2 rounded-[28px] border border-espresso/10 bg-cream p-4 shadow-2xl shadow-espresso/20">
+                {treatments.slice(0, 9).map((tr) => (
+                  <Link key={tr.slug} href={`/zabiegi/${tr.slug}`} onClick={() => setMega(false)} className="rounded-2xl px-4 py-3 transition hover:bg-ivory">
+                    <span className="block font-bold leading-snug">{tr.name}</span>
+                    <span className="text-sm text-espresso/65">od {formatPLN(tr.price)} · {tr.duration}</span>
+                  </Link>
+                ))}
+                <Link href="/zabiegi" onClick={() => setMega(false)} className="col-span-3 rounded-2xl bg-espresso px-4 py-3.5 text-center font-bold text-ivory transition hover:bg-burgundy">
+                  Zobacz wszystkie zabiegi i pełny cennik
+                </Link>
+              </div>
+            )}
           </nav>
           <div className="flex items-center gap-2">
             <a href={PHONE_HREF} className="hidden md:flex items-center gap-2 text-sm font-bold mr-1">
@@ -118,16 +133,26 @@ export function Header() {
           </div>
         </div>
         {open && (
-          <nav className="lg:hidden border-t border-espresso/10 bg-cream px-6 py-4 flex flex-col gap-1">
-            {nav.map(([label, href]) => (
-              <Link key={href} href={href} onClick={() => setOpen(false)} className="py-2.5 font-display type-h3">
-                {label}
-              </Link>
-            ))}
-            <a href={BOOKSY} target="_blank" rel="noreferrer" className="mt-3 rounded-full bg-burgundy py-3.5 text-center font-bold text-white">
-              Umów wizytę w Booksy
-            </a>
-          </nav>
+          <div className="fixed inset-0 z-50 flex flex-col bg-espresso text-ivory lg:hidden">
+            <div className="flex items-center justify-between px-6 py-5">
+              <Logo light />
+              <button onClick={() => setOpen(false)} className="grid size-11 place-items-center rounded-full border border-white/25" aria-label="Zamknij menu">
+                <X className="size-5" />
+              </button>
+            </div>
+            <nav className="flex flex-1 flex-col justify-center gap-1 px-8">
+              {nav.map(([label, href], i) => (
+                <Link key={href} href={href} onClick={() => setOpen(false)} className="flex items-baseline gap-4 py-2">
+                  <span className="text-sm font-bold text-goldlight">0{i + 1}</span>
+                  <span className="font-display type-h2">{label}</span>
+                </Link>
+              ))}
+            </nav>
+            <div className="space-y-3 px-6 pb-10">
+              <a href={BOOKSY} target="_blank" rel="noreferrer" className="btn btn-primary w-full">Umów wizytę w Booksy</a>
+              <a href={PHONE_HREF} className="btn btn-outline-light w-full">Zadzwoń: {PHONE}</a>
+            </div>
+          </div>
         )}
       </header>
 
@@ -237,6 +262,9 @@ export function Footer() {
             <li><a href={BOOKSY} target="_blank" rel="noreferrer" className="hover:text-white">Rezerwacja Booksy</a></li>
           </ul>
         </div>
+      </div>
+      <div className="overflow-hidden px-4" aria-hidden>
+        <p className="font-display text-center text-[19vw] leading-[0.82] tracking-[0.08em] text-white/[0.07] select-none">DUBAI</p>
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 text-xs text-ivory/50 flex flex-wrap gap-3 justify-between">

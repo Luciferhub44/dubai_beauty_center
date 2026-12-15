@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { ShieldCheck } from "lucide-react";
 import { ArrowLink, Eyebrow, GhostLink } from "@/components/cards";
-import { BOOKSY, INSTAGRAM, results } from "@/lib/data";
+import { BOOKSY, INSTAGRAM } from "@/lib/data";
+import ResultsGallery from "@/components/results-gallery";
 
 export const metadata = { title: "Efekty przed i po", description: "Prawdziwe efekty zabiegów Dubai Beauty Center: wolumetria, usta, kontur żuchwy i regeneracja skóry." };
 
@@ -18,21 +18,7 @@ export default function Efekty() {
         </p>
       </div>
 
-      <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {results.map((r) => (
-          <article key={r.title} className="group overflow-hidden rounded-[28px] bg-white shadow-lg shadow-espresso/5">
-            <div className={`relative overflow-hidden aspect-[4/3]`}>
-              <Image src={r.image} alt={`${r.title}, przed i po`} fill sizes="(max-width:768px) 100vw, 50vw" className="object-cover transition duration-700 group-hover:scale-105" />
-              <span className="absolute left-4 top-4 rounded-full bg-espresso/70 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur">Przed / Po</span>
-            </div>
-            <div className="p-6">
-              <p className="text-[11px] font-bold tracking-[0.25em] uppercase text-burgundy">{r.area}</p>
-              <h2 className="font-display type-h3 mt-1">{r.title}</h2>
-              <p className="mt-2 leading-relaxed text-espresso/70">{r.text}</p>
-            </div>
-          </article>
-        ))}
-      </div>
+      <ResultsGallery />
 
       <div className="mt-12 grid gap-5 lg:grid-cols-3">
         <div className="rounded-[28px] bg-cream p-7">

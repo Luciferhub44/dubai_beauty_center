@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Award, CalendarCheck, MapPin, Star, Trophy } from "lucide-react";
 import { ArrowLink, Eyebrow, GhostLink, ServiceCard } from "@/components/cards";
+import TreatmentQuiz from "@/components/treatment-quiz";
+import Reveal from "@/components/reveal";
 import { BOOKSY, INSTAGRAM, awards, faqs, results, treatments, trainingTopics } from "@/lib/data";
 
 const marquee = [
@@ -19,57 +21,65 @@ export default function Home() {
   const featured = treatments.slice(0, 6);
   return (
     <>
-      {/* HERO, DermaCare bento, Dubai identity */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
-        <div className="grid gap-4 lg:grid-cols-12">
-          <div className="relative overflow-hidden rounded-[32px] bg-espresso text-ivory lg:col-span-8 min-h-[520px] lg:min-h-[580px] flex flex-col">
-            <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/service_photos/900e1f4204684eedb351da6adb030669.jpeg" alt="Dubai Beauty Center, medycyna estetyczna" fill priority sizes="(max-width:1024px) 100vw, 66vw" className="object-cover object-[78%_center] opacity-90" />
-            <div className="absolute inset-0 bg-gradient-to-r from-espresso via-espresso/72 to-transparent" />
-            <div className="relative p-6 sm:p-10 flex flex-col h-full rise">
-              <div className="flex flex-wrap gap-2">
-                {["Mistrzyni Polski i Świata", "Międzynarodowe jury", "Dubai Academy"].map((t) => (
-                  <span key={t} className="rounded-full bg-white/15 px-4 py-2 text-xs font-bold backdrop-blur">{t}</span>
-                ))}
-              </div>
-              <h1 className="font-display type-hero mt-auto max-w-2xl">
-                Piękno klasy
-                <span className="block italic text-goldlight">mistrzowskiej.</span>
-              </h1>
-              <p className="mt-5 max-w-xl text-base sm:type-lead text-ivory/85">
-                Wolumetria, usta i lifting w wykonaniu Eweliny Rybarczyk, specjalistki face balancing,
-                która szkoli zabiegowców i zasiada w jury międzynarodowych mistrzostw.
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <a href={BOOKSY} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-4 font-bold text-espresso hover:bg-goldlight transition">
-                  <CalendarCheck className="size-5" /> Umów wizytę
-                </a>
-                <GhostLink href="/efekty" light>Zobacz efekty</GhostLink>
-              </div>
-              <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm">
-                <span className="flex items-center gap-2"><Star className="size-4 fill-goldlight text-goldlight" /><b>4.9</b> Booksy Owińska</span>
-                <span className="flex items-center gap-2"><Star className="size-4 fill-goldlight text-goldlight" /><b>5.0</b> Booksy Wągrowiec</span>
-                <span className="flex items-center gap-2"><MapPin className="size-4 text-goldlight" /> Owińska · Wągrowiec · Miami</span>
-              </div>
+      {/* HERO, editorial split */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10">
+        <div className="grid items-center gap-8 lg:grid-cols-12">
+          <div className="relative z-10 lg:col-span-7 rise">
+            <div className="flex flex-wrap gap-2">
+              {["Mistrzyni Polski i Świata", "Międzynarodowe jury", "Dubai Academy"].map((t) => (
+                <span key={t} className="rounded-full border border-espresso/15 bg-cream px-4 py-2 text-xs font-bold">{t}</span>
+              ))}
             </div>
+            <h1 className="font-display type-hero mt-7">
+              Piękno klasy
+              <span className="block italic text-burgundy">mistrzowskiej.</span>
+            </h1>
+            <p className="type-lead mt-6 max-w-xl text-espresso/75">
+              Wolumetria, usta i lifting w wykonaniu Eweliny Rybarczyk, specjalistki face balancing,
+              która szkoli zabiegowców i zasiada w jury międzynarodowych mistrzostw.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={BOOKSY} target="_blank" rel="noreferrer" className="btn btn-primary">
+                <CalendarCheck className="size-5" /> Umów wizytę
+              </a>
+              <GhostLink href="/efekty">Zobacz efekty</GhostLink>
+            </div>
+            <div className="mt-10 grid max-w-xl grid-cols-3 divide-x divide-espresso/12 border-y border-espresso/12 py-5">
+              {[
+                ["4.9 ★", "Booksy Owińska"],
+                ["5.0 ★", "Booksy Wągrowiec"],
+                ["1. miejsce", "Mistrzostwa Świata 2024"],
+              ].map(([big, small]) => (
+                <div key={small} className="px-4 first:pl-0">
+                  <p className="font-display type-h3">{big}</p>
+                  <p className="mt-1 text-sm text-espresso/68">{small}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-espresso/70">
+              <MapPin className="size-4 text-burgundy" /> Owińska koło Poznania · Wągrowiec · Miami · 9:00–19:00
+            </p>
           </div>
 
-          <div className="grid gap-4 lg:col-span-4">
-            <div className="relative overflow-hidden rounded-[32px] min-h-[260px]">
-              <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/inspiration/30f49ca5cce945eeb99d0f000b8240-dubai-beauty-center-inspiration-7ba4f66a7fab4c098a5e25e89ca92d-booksy.jpeg" alt="Ewelina Rybarczyk, właścicielka Dubai Beauty Center" fill sizes="(max-width:1024px) 100vw, 33vw" className="object-cover object-top" />
-              <div className="absolute inset-0 bg-gradient-to-t from-espresso/85 via-transparent to-transparent" />
+          <div className="relative lg:col-span-5">
+            <div className="relative overflow-hidden rounded-[36px] shadow-2xl shadow-espresso/25">
+              <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/inspiration/30f49ca5cce945eeb99d0f000b8240-dubai-beauty-center-inspiration-7ba4f66a7fab4c098a5e25e89ca92d-booksy.jpeg" alt="Ewelina Rybarczyk, właścicielka Dubai Beauty Center" width={900} height={1150} priority sizes="(max-width:1024px) 100vw, 42vw" className="aspect-[4/5] w-full object-cover object-top" />
+              <div className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent" />
               <div className="absolute bottom-0 p-6 text-ivory">
                 <p className="type-eyebrow text-goldlight">Założycielka</p>
                 <p className="font-display type-h3 mt-1">Ewelina Rybarczyk</p>
-                <p className="text-sm text-ivory/80">Kosmetolog · trener · CEO 3 gabinetów</p>
+                <p className="text-sm text-ivory/85">Kosmetolog · trener · CEO 3 gabinetów</p>
               </div>
             </div>
-            <div className="rounded-[32px] bg-burgundy p-7 text-ivory">
-              <Trophy className="size-8 text-goldlight" />
-              <p className="font-display type-h3 mt-4">1. miejsce na Mistrzostwach Świata</p>
-              <p className="mt-2 text-ivory/80 leading-relaxed">Wolumetria męska, Warszawa 2024. Do tego podium Mistrzostw Polski w wolumetrii i Russian Lips.</p>
-              <Link href="/o-nas" className="mt-5 inline-flex items-center gap-2 font-bold text-goldlight">
-                Poznaj jej historię <ArrowUpRight className="size-4" />
-              </Link>
+            <Link href="/o-nas" className="lift absolute -left-3 bottom-24 flex max-w-[240px] items-center gap-3 rounded-3xl bg-burgundy p-4 text-ivory shadow-2xl sm:-left-8">
+              <Trophy className="size-8 shrink-0 text-goldlight" />
+              <span>
+                <span className="block font-display text-lg leading-tight">Mistrzyni świata</span>
+                <span className="text-sm text-ivory/80">Wolumetria, Warszawa 2024</span>
+              </span>
+            </Link>
+            <div className="absolute -right-2 top-6 flex items-center gap-2 rounded-full bg-white/90 px-4 py-2.5 font-bold shadow-xl backdrop-blur sm:-right-4">
+              <Star className="size-4 fill-gold text-gold" /> 4.9 · 68 opinii
             </div>
           </div>
         </div>
@@ -271,7 +281,26 @@ export default function Home() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-12">
+            {/* TREATMENT FINDER QUIZ */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-10 sm:pb-14">
+        <Reveal>
+          <div className="grid gap-8 rounded-[36px] bg-espresso p-6 text-ivory sm:p-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <Eyebrow light>Nie wiesz, od czego zacząć?</Eyebrow>
+              <h2 className="font-display type-h2 mt-4">Dobierz zabieg w 4 pytaniach</h2>
+              <p className="mt-4 leading-relaxed text-ivory/80">
+                Odpowiedz na krótkie pytania o efekt, regenerację i budżet. Pokażemy zabieg,
+                który najlepiej pasuje do Twojej twarzy, zanim umówisz konsultację.
+              </p>
+            </div>
+            <div className="lg:col-span-7">
+              <TreatmentQuiz />
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+<section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-12">
         <div className="relative overflow-hidden rounded-[36px] bg-burgundy text-ivory">
           <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/logo/78b535359c0e4a88bb6bfcc1dcebf4-dubai-beauty-center-logo-ed1ca717665a485db839d654c3eb61-booksy.jpeg" alt="" fill sizes="100vw" className="object-cover object-[82%_18%] opacity-40" />
           <div className="absolute inset-0 bg-gradient-to-r from-burgundy via-burgundy/85 to-transparent" />

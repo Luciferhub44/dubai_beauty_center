@@ -21,7 +21,7 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
   const { slug } = await params;
   const t = treatments.find((x) => x.slug === slug);
   if (!t) notFound();
-  const related = treatments.filter((x) => x.slug !== slug).slice(0, 3);
+  const related = [...treatments.filter((x) => x.slug !== slug && x.category === t.category), ...treatments.filter((x) => x.slug !== slug && x.category !== t.category)].slice(0, 3);
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
@@ -77,10 +77,10 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={BOOKSY} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-burgundy px-7 py-4 font-bold text-white hover:bg-espresso transition">
+            <a href={BOOKSY} target="_blank" rel="noreferrer" className="btn btn-primary">
               <CalendarCheck className="size-5" /> Umów wizytę w Booksy
             </a>
-            <Link href="/efekty" className="rounded-full border border-espresso/25 px-7 py-4 font-bold">Zobacz efekty</Link>
+            <Link href="/efekty" className="btn btn-outline">Zobacz efekty</Link>
           </div>
           <p className="mt-4 text-sm text-espresso/70">
             Cena orientacyjna z cennika Booksy. Ostateczny zakres i koszt ustalamy po konsultacji i ocenie skóry.
@@ -88,6 +88,45 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
           </p>
         </div>
       </div>
+
+      <section className="mt-12 grid gap-8 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <Eyebrow>Przed wizytą</Eyebrow>
+          <h2 className="font-display type-h2 mt-3">Najczęstsze pytania</h2>
+          <div className="mt-6 divide-y divide-espresso/10 border-y border-espresso/10">
+            {[
+              ["Czy zabieg boli?", "Stosujemy znieczulenie miejscowe i pracujemy delikatną techniką. Większość klientek opisuje dyskomfort jako niewielki."],
+              ["Kiedy zobaczę efekt?", "Część efektu widać od razu, ale ostateczny, wygojony rezultat oceniamy po 2 do 4 tygodniach, zależnie od zabiegu."],
+              ["Czy cena może się zmienić?", "Cena z cennika jest orientacyjna. Dokładny zakres i koszt ustalamy na konsultacji, po ocenie twarzy i skóry, przed rozpoczęciem zabiegu."],
+              ["Jak przygotować się do wizyty?", "Przyjdź bez makijażu w okolicy zabiegowej i poinformuj nas o lekach, chorobach oraz wcześniejszych zabiegach. Resztą zajmiemy się my."],
+            ].map(([q, a]) => (
+              <details key={q} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl">
+                  {q}
+                  <span className="text-2xl text-burgundy transition group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 leading-relaxed text-espresso/72 pr-8">{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+        <aside className="lg:col-span-5">
+          <div className="rounded-[32px] bg-espresso p-7 text-ivory lg:sticky lg:top-32">
+            <p className="type-eyebrow text-goldlight">Rezerwacja</p>
+            <h2 className="font-display type-h3 mt-3">{t.name}</h2>
+            <div className="mt-5 space-y-3 border-y border-white/15 py-5 text-ivory/85">
+              <p className="flex justify-between"><span>Cena od</span><b className="text-white">{formatPLN(t.price)}</b></p>
+              <p className="flex justify-between"><span>Czas wizyty</span><b className="text-white">{t.duration}</b></p>
+              <p className="flex justify-between"><span>Ocena Booksy</span><b className="text-white">★ {t.rating}</b></p>
+              <p className="flex justify-between"><span>Gabinety</span><b className="text-white">Owińska · Wągrowiec</b></p>
+            </div>
+            <a href={BOOKSY} target="_blank" rel="noreferrer" className="btn btn-primary mt-6 w-full">
+              <CalendarCheck className="size-5" /> Wybierz termin w Booksy
+            </a>
+            <p className="mt-4 text-center text-sm text-ivory/70">Nie jesteś pewna? Zacznij od konsultacji 120 zł.</p>
+          </div>
+        </aside>
+      </section>
 
       <section className="mt-12">
         <Eyebrow>Może Cię też zainteresować</Eyebrow>
