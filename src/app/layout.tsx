@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces } from "next/font/google";
 import "./globals.css";
 import { Footer, Header } from "@/components/chrome";
+import Analytics from "@/components/analytics";
 
 // One family, two cuts: display headings use the large optical size with
 // SOFT 40 / WONK 1, body text uses the small optical size with SOFT 100 /
@@ -21,6 +22,10 @@ export const metadata: Metadata = {
   },
   description:
     "Wolumetria, modelowanie ust, BTX, lifting i szkolenia Dubai Academy. Mistrzyni Polski i świata, międzynarodowe jury. Owińska koło Poznania, Wągrowiec, Miami. Umów wizytę w Booksy.",
+  alternates: {
+    canonical: "/",
+    languages: { "pl-PL": "/", "en-US": "/en", "x-default": "/" },
+  },
   openGraph: {
     title: "Dubai Beauty Center, medycyna estetyczna klasy mistrzowskiej",
     description:
@@ -31,21 +36,41 @@ export const metadata: Metadata = {
   },
 };
 
+const clinic = (name: string, street: string, city: string, zip: string, rating: string, reviews: string) => ({
+  "@type": "HealthAndBeautyBusiness",
+  name,
+  telephone: "+48504590551",
+  priceRange: "120-5500 PLN",
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "09:00",
+    closes: "19:00",
+  },
+  address: { "@type": "PostalAddress", streetAddress: street, addressLocality: city, postalCode: zip, addressCountry: "PL" },
+  aggregateRating: { "@type": "AggregateRating", ratingValue: rating, reviewCount: reviews },
+  sameAs: ["https://www.instagram.com/dubai_beauty_center/"],
+});
+
 const schema = {
   "@context": "https://schema.org",
-  "@type": "HealthAndBeautyBusiness",
-  name: "Dubai Beauty Center",
-  description: "Medycyna estetyczna i szkolenia Dubai Academy. Ewelina Rybarczyk.",
-  telephone: "+48504590551",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "ul. Stawowa 1",
-    addressLocality: "Owińska",
-    postalCode: "62-004",
-    addressCountry: "PL",
-  },
-  aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "68" },
-  sameAs: ["https://www.instagram.com/dubai_beauty_center/"],
+  "@graph": [
+    clinic("Dubai Beauty Center Owińska", "ul. Stawowa 1", "Owińska", "62-004", "4.9", "68"),
+    clinic("Dubai Beauty Wągrowiec", "ul. Poznańska 4", "Wągrowiec", "62-100", "5.0", "105"),
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        ["Jak umówić wizytę?", "Najszybciej przez Booksy: wybierasz zabieg, termin i potwierdzasz wizytę online. Możesz też zadzwonić: 504 590 551."],
+        ["Ile kosztuje konsultacja?", "Konsultacja bez zabiegu kosztuje 120 zł i trwa 30 minut. Wychodzisz z planem, ceną i terminem."],
+        ["Gdzie znajdują się gabinety?", "Owińska ul. Stawowa 1 koło Poznania oraz Wągrowiec ul. Poznańska 4. Godziny pracy 9:00-19:00."],
+        ["Czy Dubai Academy oferuje dofinansowanie?", "Tak, możliwe jest dofinansowanie szkoleń dla firm. Szczegóły ustalamy po kwalifikacji w formularzu szkoleniowym."],
+      ].map(([q, a]) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -53,6 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="pl" className={`${fraunces.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+        <Analytics />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

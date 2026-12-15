@@ -42,6 +42,8 @@ function recommend(a: Record<string, string>) {
 export default function TreatmentQuiz() {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [contact, setContact] = useState({ name: "", phone: "" });
+  const [saved, setSaved] = useState(false);
   const done = step >= QUESTIONS.length;
   const rec = done ? recommend(answers) : null;
 
@@ -94,6 +96,33 @@ export default function TreatmentQuiz() {
                 Zobacz szczegóły <ArrowRight className="size-4" />
               </Link>
             </div>
+            {!saved ? (
+              <form
+                className="mx-auto mt-7 grid max-w-xl gap-3 rounded-3xl bg-cream p-5 text-left sm:grid-cols-2"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  fetch("/api/leads", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      type: "patient", name: contact.name, phone: contact.phone,
+                      concern: answers.concern, effect: answers.effect, downtime: answers.downtime,
+                      budget: answers.budget, recommendation: rec.name, price: rec.price,
+                      source: "patient quiz",
+                    }),
+                  }).catch(() => {});
+                  window.dispatchEvent(new CustomEvent("dbc-track", { detail: { event: "patient_lead" } }));
+                  setSaved(true);
+                }}
+              >
+                <p className="font-bold sm:col-span-2">Chcesz, żebyśmy oddzwonili z terminem?</p>
+                <input required value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} placeholder="Imię" className="rounded-2xl border border-espresso/12 bg-white px-4 py-3 font-semibold outline-none focus:border-burgundy" />
+                <input required type="tel" value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} placeholder="Telefon" className="rounded-2xl border border-espresso/12 bg-white px-4 py-3 font-semibold outline-none focus:border-burgundy" />
+                <button type="submit" className="btn btn-dark sm:col-span-2">Wyślij i oddzwońcie do mnie</button>
+              </form>
+            ) : (
+              <p className="mx-auto mt-7 max-w-xl rounded-3xl bg-cream p-5 font-semibold">Dziękujemy. Zgłoszenie zapisane, oddzwonimy w godzinach pracy gabinetu.</p>
+            )}
             <p className="mt-5 text-sm text-espresso/65">
               Rekomendacja ma charakter orientacyjny. Ostateczny plan ustalamy na konsultacji z analizą skóry.
             </p>

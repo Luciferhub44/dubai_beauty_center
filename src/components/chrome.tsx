@@ -104,6 +104,7 @@ export function Header() {
             )}
           </nav>
           <div className="flex items-center gap-2">
+            <Link href="/en" className="hidden md:block rounded-full border border-espresso/15 px-3.5 py-2 text-xs font-bold tracking-widest hover:bg-sand/70" hrefLang="en">EN</Link>
             <a href={PHONE_HREF} className="hidden md:flex items-center gap-2 text-sm font-bold mr-1">
               <Phone className="size-4 text-burgundy" /> {PHONE}
             </a>

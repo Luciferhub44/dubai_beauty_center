@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, BadgeCheck, Check, MessageCircle } from "lucide-react";
 import { trainingTopics } from "@/lib/data";
 
@@ -90,6 +90,24 @@ export default function TrainingFunnel() {
     `Termin: ${a.timeline}`,
     `Dofinansowanie: ${a.financing}`,
   ].filter(Boolean).join("\n");
+
+  const sentRef = useRef(false);
+  useEffect(() => {
+    if (!done || sentRef.current) return;
+    sentRef.current = true;
+    fetch("/api/leads", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        type: "training", score: points, tier: result.label,
+        name: a.name, phone: a.phone, email: a.email, instagram: a.instagram,
+        profession: a.profession, experience: a.experience, topic: a.topic,
+        practice: a.practice, clients: a.clients, timeline: a.timeline, financing: a.financing,
+        source: "training funnel",
+      }),
+    }).catch(() => {});
+    window.dispatchEvent(new CustomEvent("dbc-track", { detail: { event: "training_lead", score: points } }));
+  }, [done, points, result.label, a]);
 
   const waLink = `https://wa.me/48504590551?text=${encodeURIComponent(summary)}`;
 
