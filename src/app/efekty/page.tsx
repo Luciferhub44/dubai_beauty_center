@@ -10,7 +10,7 @@ export default function Efekty() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <Eyebrow>Efekty</Eyebrow>
       <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
-        <h1 className="font-display text-[42px] sm:text-6xl lg:text-7xl leading-[0.98]">
+        <h1 className="font-display type-h1">
           Przed i po.<br /><span className="italic text-burgundy">Prawdziwa praca.</span>
         </h1>
         <p className="max-w-md text-espresso/70 leading-relaxed">
@@ -27,7 +27,7 @@ export default function Efekty() {
             </div>
             <div className="p-6">
               <p className="text-[11px] font-bold tracking-[0.25em] uppercase text-burgundy">{r.area}</p>
-              <h2 className="font-display text-3xl mt-1">{r.title}</h2>
+              <h2 className="font-display type-h3 mt-1">{r.title}</h2>
               <p className="mt-2 leading-relaxed text-espresso/70">{r.text}</p>
             </div>
           </article>
@@ -37,7 +37,7 @@ export default function Efekty() {
       <div className="mt-12 grid gap-5 lg:grid-cols-3">
         <div className="rounded-[28px] bg-cream p-7">
           <ShieldCheck className="size-8 text-burgundy" />
-          <h2 className="font-display text-2xl mt-4">Efekty wygojone, nie tylko „po”</h2>
+          <h2 className="font-display type-h3 mt-4">Efekty wygojone, nie tylko „po”</h2>
           <p className="mt-2 text-espresso/70 leading-relaxed">Na Instagramie pokazujemy też etapy gojenia. To uczciwszy obraz niż zdjęcie zrobione minutę po zabiegu.</p>
         </div>
         <div className="rounded-[28px] bg-cream p-7">
@@ -45,13 +45,13 @@ export default function Efekty() {
           <p className="mt-2 text-espresso/70 leading-relaxed">Ocena gabinetu w Owińskiej w Booksy, 68 opinii. Wągrowiec: 5.0★, ponad 100 opinii.</p>
         </div>
         <div className="rounded-[28px] bg-burgundy p-7 text-ivory">
-          <h2 className="font-display text-3xl">Chcesz taki plan dla siebie?</h2>
+          <h2 className="font-display type-h3">Chcesz taki plan dla siebie?</h2>
           <p className="mt-2 text-ivory/80 leading-relaxed">Zacznij od konsultacji. Dobierzemy zabiegi do Twojej twarzy, nie do cudzego zdjęcia.</p>
           <a href={BOOKSY} target="_blank" rel="noreferrer" className="mt-5 inline-block rounded-full bg-white px-6 py-3.5 font-bold text-espresso">Umów konsultację</a>
         </div>
       </div>
 
-      <p className="mt-8 text-sm text-espresso/55">
+      <p className="mt-8 text-sm text-espresso/68">
         Efekty zabiegów są indywidualne i zależą m.in. od anatomii, jakości skóry oraz pielęgnacji po zabiegu.
         Więcej prac: <a className="font-bold text-burgundy underline" href={INSTAGRAM} target="_blank" rel="noreferrer">@dubai_beauty_center</a>
       </p>

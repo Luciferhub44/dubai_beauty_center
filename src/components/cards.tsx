@@ -9,7 +9,7 @@ import { addToPlan } from "./chrome";
 
 export function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return (
-    <p className={`text-[11px] font-bold tracking-[0.3em] uppercase ${light ? "text-goldlight" : "text-burgundy"}`}>
+    <p className={`type-eyebrow ${light ? "text-goldlight" : "text-burgundy"}`}>
       {children}
     </p>
   );
@@ -54,14 +54,14 @@ export function ServiceCard({ t, tall = false }: { t: Treatment; tall?: boolean 
         <p className="mt-2.5 text-sm leading-relaxed text-ivory/80 line-clamp-2">{t.description}</p>
         <div className="mt-4 flex items-end justify-between gap-3">
           <div>
-            <p className="text-[11px] font-bold tracking-[0.32em] uppercase text-goldlight">{t.name}</p>
+            <p className="type-eyebrow text-goldlight">{t.name}</p>
             <p className="mt-1 flex items-center gap-2 text-sm text-ivory/75">
               <Clock className="size-4" /> {t.duration}
             </p>
           </div>
           <p className="text-right">
             <span className="block text-[11px] uppercase tracking-widest text-ivory/60">od</span>
-            <span className="font-display text-2xl">{formatPLN(t.price)}</span>
+            <span className="font-display type-h3">{formatPLN(t.price)}</span>
           </p>
         </div>
         <div className="mt-5 flex gap-2.5">

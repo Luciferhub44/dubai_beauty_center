@@ -31,11 +31,11 @@ export default function Home() {
                   <span key={t} className="rounded-full bg-white/15 px-4 py-2 text-xs font-bold backdrop-blur">{t}</span>
                 ))}
               </div>
-              <h1 className="font-display mt-auto max-w-2xl text-[40px] sm:text-6xl lg:text-[72px] leading-[0.98] font-medium">
+              <h1 className="font-display type-hero mt-auto max-w-2xl">
                 Piękno klasy
                 <span className="block italic text-goldlight">mistrzowskiej.</span>
               </h1>
-              <p className="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-ivory/85">
+              <p className="mt-5 max-w-xl text-base sm:type-lead text-ivory/85">
                 Wolumetria, usta i lifting w wykonaniu Eweliny Rybarczyk, specjalistki face balancing,
                 która szkoli zabiegowców i zasiada w jury międzynarodowych mistrzostw.
               </p>
@@ -58,14 +58,14 @@ export default function Home() {
               <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/inspiration/30f49ca5cce945eeb99d0f000b8240-dubai-beauty-center-inspiration-7ba4f66a7fab4c098a5e25e89ca92d-booksy.jpeg" alt="Ewelina Rybarczyk, właścicielka Dubai Beauty Center" fill sizes="(max-width:1024px) 100vw, 33vw" className="object-cover object-top" />
               <div className="absolute inset-0 bg-gradient-to-t from-espresso/85 via-transparent to-transparent" />
               <div className="absolute bottom-0 p-6 text-ivory">
-                <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-goldlight">Założycielka</p>
-                <p className="font-display text-3xl mt-1">Ewelina Rybarczyk</p>
+                <p className="type-eyebrow text-goldlight">Założycielka</p>
+                <p className="font-display type-h3 mt-1">Ewelina Rybarczyk</p>
                 <p className="text-sm text-ivory/80">Kosmetolog · trener · CEO 3 gabinetów</p>
               </div>
             </div>
             <div className="rounded-[32px] bg-burgundy p-7 text-ivory">
               <Trophy className="size-8 text-goldlight" />
-              <p className="font-display text-3xl leading-tight mt-4">1. miejsce na Mistrzostwach Świata</p>
+              <p className="font-display type-h3 mt-4">1. miejsce na Mistrzostwach Świata</p>
               <p className="mt-2 text-ivory/80 leading-relaxed">Wolumetria męska, Warszawa 2024. Do tego podium Mistrzostw Polski w wolumetrii i Russian Lips.</p>
               <Link href="/o-nas" className="mt-5 inline-flex items-center gap-2 font-bold text-goldlight">
                 Poznaj jej historię <ArrowUpRight className="size-4" />
@@ -95,7 +95,7 @@ export default function Home() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <Eyebrow>Od czego zaczynamy</Eyebrow>
-            <h2 className="font-display mt-4 text-4xl sm:text-6xl leading-[1.02] max-w-2xl">
+            <h2 className="font-display type-h2 mt-4 max-w-2xl">
               Nie jeden zabieg. <span className="italic text-burgundy">Cała twarz.</span>
             </h2>
           </div>
@@ -119,7 +119,7 @@ export default function Home() {
                 <ArrowUpRight className="size-5" />
               </span>
               <span className="absolute bottom-0 p-6 text-ivory">
-                <span className="font-display block text-3xl">{c.title}</span>
+                <span className="font-display type-h3 block">{c.title}</span>
                 <span className="text-sm text-ivory/80">{c.sub}</span>
               </span>
             </Link>
@@ -133,7 +133,7 @@ export default function Home() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <Eyebrow>Najczęściej wybierane</Eyebrow>
-              <h2 className="font-display mt-4 text-4xl sm:text-6xl leading-[1.02]">Zabiegi, które<br />robią różnicę</h2>
+              <h2 className="font-display type-h2 mt-4">Zabiegi, które<br />robią różnicę</h2>
             </div>
             <ArrowLink href="/zabiegi">Wszystkie zabiegi i ceny</ArrowLink>
           </div>
@@ -142,7 +142,7 @@ export default function Home() {
               <ServiceCard key={t.slug} t={t} />
             ))}
           </div>
-          <p className="mt-6 text-sm text-espresso/60">
+          <p className="mt-6 text-sm text-espresso/70">
             Ceny z cennika Booksy gabinetu w Owińskiej. Dodaj zabiegi do planu wizyty przyciskiem +, a policzymy orientacyjny koszt.
           </p>
         </div>
@@ -153,7 +153,7 @@ export default function Home() {
         <div className="grid gap-8 lg:grid-cols-12 items-start">
           <div className="lg:col-span-4 lg:sticky lg:top-32">
             <Eyebrow>Efekty</Eyebrow>
-            <h2 className="font-display mt-4 text-4xl sm:text-5xl leading-[1.05]">Przed i po.<br /><span className="italic text-burgundy">Bez filtrów.</span></h2>
+            <h2 className="font-display type-h2 mt-4">Przed i po.<br /><span className="italic text-burgundy">Bez filtrów.</span></h2>
             <p className="mt-5 text-espresso/70 leading-relaxed">
               Prawdziwe prace wykonane w naszych gabinetach. Efekty są indywidualne,
               dlatego każdy plan zaczyna się od konsultacji, a nie od zdjęcia z internetu.
@@ -172,7 +172,7 @@ export default function Home() {
                 </div>
                 <div className="p-6">
                   <p className="text-[11px] font-bold tracking-[0.25em] uppercase text-burgundy">{r.area}</p>
-                  <h3 className="font-display text-2xl mt-1">{r.title}</h3>
+                  <h3 className="font-display type-h3 mt-1">{r.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-espresso/70">{r.text}</p>
                 </div>
               </article>
@@ -192,16 +192,16 @@ export default function Home() {
               <span className="grid size-12 place-items-center rounded-full bg-burgundy text-goldlight"><Award className="size-6" /></span>
               <div>
                 <p className="font-display text-xl leading-none">Dubai Academy</p>
-                <p className="text-sm text-espresso/65 mt-1">Szkoła medycyny estetycznej w Poznaniu</p>
+                <p className="text-sm text-espresso/72 mt-1">Szkoła medycyny estetycznej w Poznaniu</p>
               </div>
             </div>
           </div>
           <div className="pt-6 lg:pt-0">
             <Eyebrow light>O właścicielce</Eyebrow>
-            <h2 className="font-display mt-4 text-4xl sm:text-6xl leading-[1.02]">
+            <h2 className="font-display type-h2 mt-4">
               Uczy innych tego, <span className="italic text-goldlight">co sama wygrywa.</span>
             </h2>
-            <p className="mt-6 text-lg leading-relaxed text-ivory/80">
+            <p className="mt-6 type-lead text-ivory/80">
               Ewelina Rybarczyk to kosmetolog, finalistka i medalistka mistrzostw Polski oraz świata,
               specjalistka wolumetrii twarzy, trenerka i założycielka Dubai Academy. Zasiada w jury
               międzynarodowych mistrzostw, prowadzi gabinety w Polsce i pracuje w Miami.
@@ -230,7 +230,7 @@ export default function Home() {
         <div className="overflow-hidden rounded-[32px] bg-sand/70 grid lg:grid-cols-2">
           <div className="p-6 sm:p-10">
             <Eyebrow>Dubai Academy · Szkolenia</Eyebrow>
-            <h2 className="font-display mt-4 text-4xl sm:text-5xl leading-[1.05]">
+            <h2 className="font-display type-h2 mt-4">
               Jednodniowe warsztaty nie zrobią z Ciebie zabiegowca.
             </h2>
             <p className="mt-5 text-espresso/75 leading-relaxed">
@@ -254,7 +254,7 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-10 sm:pb-14 grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Eyebrow>FAQ</Eyebrow>
-          <h2 className="font-display mt-4 text-4xl sm:text-5xl leading-[1.05]">Pytania, które słyszymy najczęściej</h2>
+          <h2 className="font-display type-h2 mt-4">Pytania, które słyszymy najczęściej</h2>
           <p className="mt-5 text-espresso/70 leading-relaxed">Nie znalazłaś odpowiedzi? Zadzwoń albo napisz na Instagramie, odpowiadamy konkretnie, bez sprzedażowego ciśnienia.</p>
         </div>
         <div className="lg:col-span-7 divide-y divide-espresso/10 border-y border-espresso/10">
@@ -277,7 +277,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-r from-burgundy via-burgundy/85 to-transparent" />
           <div className="relative p-6 sm:p-10 max-w-2xl">
             <Eyebrow light>Zacznij od konsultacji</Eyebrow>
-            <h2 className="font-display mt-4 text-4xl sm:text-6xl leading-[1.02]">Twoja twarz. Plan mistrzyni.</h2>
+            <h2 className="font-display type-h2 mt-4">Twoja twarz. Plan mistrzyni.</h2>
             <p className="mt-5 text-lg text-ivory/85 leading-relaxed">
               Konsultacja 120 zł, 30 minut. Wychodzisz z planem, ceną i terminem, albo z uczciwą informacją, że zabieg nie jest Ci potrzebny.
             </p>

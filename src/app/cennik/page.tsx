@@ -13,7 +13,7 @@ export default function Cennik() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <Eyebrow>Cennik · Booksy</Eyebrow>
       <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
-        <h1 className="font-display text-[42px] sm:text-6xl lg:text-7xl leading-[0.98]">
+        <h1 className="font-display type-h1">
           Ceny bez<br /><span className="italic text-burgundy">gwiazdek.</span>
         </h1>
         <p className="max-w-md text-espresso/70 leading-relaxed">
@@ -28,7 +28,7 @@ export default function Cennik() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Szukaj usługi, np. usta, HIFU, egzosomy…"
-          className="w-full bg-transparent font-semibold outline-none placeholder:text-espresso/60"
+          className="w-full bg-transparent font-semibold outline-none placeholder:text-espresso/70"
         />
       </label>
 
@@ -39,16 +39,16 @@ export default function Cennik() {
           return (
             <section key={c.id} id={c.id}>
               <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-                <h2 className="font-display text-3xl sm:text-4xl">{c.name}</h2>
-                <p className="text-espresso/60">{c.tagline}</p>
+                <h2 className="font-display type-h3">{c.name}</h2>
+                <p className="text-espresso/70">{c.tagline}</p>
               </div>
               <div className="mt-5 grid gap-x-12 lg:grid-cols-2">
                 {rows.map((s) => (
                   <div key={s.name} className="flex items-center justify-between gap-4 border-b border-espresso/10 py-4">
                     <div>
                       <p className="font-bold leading-snug">{s.name}</p>
-                      <p className="text-sm text-espresso/55">{s.duration}</p>
-                      {s.note && <p className="text-sm text-espresso/60 mt-1 max-w-md">{s.note}</p>}
+                      <p className="text-sm text-espresso/68">{s.duration}</p>
+                      {s.note && <p className="text-sm text-espresso/70 mt-1 max-w-md">{s.note}</p>}
                     </div>
                     <div className="flex items-center gap-3 shrink-0">
                       <span className="font-display text-xl whitespace-nowrap">{formatPLN(s.price)}</span>
@@ -70,7 +70,7 @@ export default function Cennik() {
 
       <div className="mt-10 rounded-[32px] bg-espresso p-8 sm:p-12 text-ivory flex flex-wrap items-center justify-between gap-6">
         <div>
-          <h2 className="font-display text-3xl sm:text-4xl">Nie wiesz, co wybrać?</h2>
+          <h2 className="font-display type-h3">Nie wiesz, co wybrać?</h2>
           <p className="mt-2 text-ivory/75">Konsultacja 120 zł. Plan, cena i termin w 30 minut.</p>
         </div>
         <a href={BOOKSY} target="_blank" rel="noreferrer" className="rounded-full bg-white px-7 py-4 font-bold text-espresso hover:bg-goldlight transition">

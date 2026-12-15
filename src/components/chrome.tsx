@@ -120,7 +120,7 @@ export function Header() {
         {open && (
           <nav className="lg:hidden border-t border-espresso/10 bg-cream px-6 py-4 flex flex-col gap-1">
             {nav.map(([label, href]) => (
-              <Link key={href} href={href} onClick={() => setOpen(false)} className="py-2.5 font-display text-2xl">
+              <Link key={href} href={href} onClick={() => setOpen(false)} className="py-2.5 font-display type-h3">
                 {label}
               </Link>
             ))}
@@ -137,8 +137,8 @@ export function Header() {
           <aside className="absolute right-0 top-0 h-full w-full max-w-md bg-cream p-6 shadow-2xl overflow-y-auto">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-xs font-bold tracking-[0.25em] uppercase text-gold">Plan wizyty</p>
-                <h2 className="font-display text-3xl mt-1">Twoje zabiegi</h2>
+                <p className="type-eyebrow text-gold">Plan wizyty</p>
+                <h2 className="font-display type-h3 mt-1">Twoje zabiegi</h2>
               </div>
               <button onClick={() => setPlanOpen(false)} className="grid size-10 place-items-center rounded-full border border-espresso/15" aria-label="Zamknij plan">
                 <X className="size-5" />
@@ -155,7 +155,7 @@ export function Header() {
                     <li key={p.name} className="flex items-center justify-between gap-3 rounded-2xl bg-ivory p-4">
                       <div>
                         <p className="font-bold leading-snug">{p.name}</p>
-                        <p className="text-sm text-espresso/60">{p.duration}</p>
+                        <p className="text-sm text-espresso/70">{p.duration}</p>
                       </div>
                       <div className="flex items-center gap-2">
                         <span className="font-display text-lg whitespace-nowrap">{formatPLN(p.price)}</span>
@@ -176,9 +176,9 @@ export function Header() {
                 </ul>
                 <div className="mt-6 flex justify-between border-t border-espresso/10 pt-4 text-lg">
                   <span className="font-semibold">Orientacyjnie razem</span>
-                  <span className="font-display text-2xl">{formatPLN(total)}</span>
+                  <span className="font-display type-h3">{formatPLN(total)}</span>
                 </div>
-                <p className="mt-2 text-sm text-espresso/60">
+                <p className="mt-2 text-sm text-espresso/70">
                   Ostateczny plan i koszt ustalamy na konsultacji. Nie każdy zabieg da się wykonać na jednej wizycie.
                 </p>
                 <a href={BOOKSY} target="_blank" rel="noreferrer" className="mt-6 block rounded-full bg-burgundy py-4 text-center font-bold text-white">
@@ -218,7 +218,7 @@ export function Footer() {
           <p className="mt-4 text-sm text-goldlight font-semibold">★ 4.9 w Booksy (Owińska) · ★ 5.0 (Wągrowiec)</p>
         </div>
         <div>
-          <h3 className="text-xs font-bold tracking-[0.25em] uppercase text-goldlight">Na skróty</h3>
+          <h3 className="type-eyebrow text-goldlight">Na skróty</h3>
           <ul className="mt-4 space-y-2.5 text-ivory/80">
             {nav.map(([label, href]) => (
               <li key={href}>
@@ -228,7 +228,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <h3 className="text-xs font-bold tracking-[0.25em] uppercase text-goldlight">Kontakt</h3>
+          <h3 className="type-eyebrow text-goldlight">Kontakt</h3>
           <ul className="mt-4 space-y-2.5 text-ivory/80">
             <li>Owińska, ul. Stawowa 1<br />62-004, koło Poznania</li>
             <li>Wągrowiec, ul. Poznańska 4</li>

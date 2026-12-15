@@ -37,14 +37,14 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
           </div>
           <div className="absolute bottom-0 p-7 text-ivory">
             <p className="flex items-center gap-2 font-bold"><Star className="size-4 fill-goldlight text-goldlight" /> {t.rating} · Booksy</p>
-            <p className="font-display text-4xl mt-2">{t.name}</p>
+            <p className="font-display type-h2 mt-2">{t.name}</p>
           </div>
         </div>
 
         <div>
           <Eyebrow>{t.category}</Eyebrow>
-          <h1 className="font-display mt-4 text-5xl sm:text-6xl leading-[1.0]">{t.headline}</h1>
-          <p className="mt-6 text-lg leading-relaxed text-espresso/75">{t.description}</p>
+          <h1 className="font-display type-h1 mt-4">{t.headline}</h1>
+          <p className="mt-6 type-lead text-espresso/75">{t.description}</p>
 
           <div className="mt-8 grid grid-cols-3 gap-3">
             <div className="rounded-3xl bg-cream p-5">
@@ -61,7 +61,7 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
             </div>
           </div>
 
-          <h2 className="font-display text-3xl mt-10">Co daje ten zabieg</h2>
+          <h2 className="font-display type-h3 mt-10">Co daje ten zabieg</h2>
           <ul className="mt-4 space-y-3">
             {t.benefits.map((b) => (
               <li key={b} className="flex gap-3 leading-relaxed">
@@ -72,7 +72,7 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
           </ul>
 
           <div className="mt-8 rounded-[28px] bg-sand/70 p-6">
-            <h3 className="font-display text-2xl">Dla kogo?</h3>
+            <h3 className="font-display type-h3">Dla kogo?</h3>
             <p className="mt-2 leading-relaxed text-espresso/75">{t.forWhom}</p>
           </div>
 
@@ -82,7 +82,7 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
             </a>
             <Link href="/efekty" className="rounded-full border border-espresso/25 px-7 py-4 font-bold">Zobacz efekty</Link>
           </div>
-          <p className="mt-4 text-sm text-espresso/60">
+          <p className="mt-4 text-sm text-espresso/70">
             Cena orientacyjna z cennika Booksy. Ostateczny zakres i koszt ustalamy po konsultacji i ocenie skóry.
             Efekty są indywidualne.
           </p>
@@ -91,7 +91,7 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
 
       <section className="mt-12">
         <Eyebrow>Może Cię też zainteresować</Eyebrow>
-        <h2 className="font-display mt-3 text-4xl sm:text-5xl">Powiązane zabiegi</h2>
+        <h2 className="font-display type-h2 mt-3">Powiązane zabiegi</h2>
         <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {related.map((r) => (
             <ServiceCard key={r.slug} t={r} />

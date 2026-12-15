@@ -16,10 +16,10 @@ export default function Szkolenia() {
         <div className="absolute inset-0 bg-gradient-to-r from-espresso via-espresso/72 to-espresso/10" />
         <div className="relative max-w-3xl p-6 sm:p-10">
           <Eyebrow light>Dubai Academy · Poznań</Eyebrow>
-          <h1 className="font-display mt-4 text-[42px] sm:text-6xl lg:text-7xl leading-[0.98]">
+          <h1 className="font-display type-h1 mt-4">
             Ucz się od osoby, która <span className="italic text-goldlight">wygrywa mistrzostwa.</span>
           </h1>
-          <p className="mt-6 text-lg leading-relaxed text-ivory/85">
+          <p className="mt-6 type-lead text-ivory/85">
             Szkoła medycyny estetycznej i szkolenia tematyczne prowadzone przez Ewelinę Rybarczyk:
             mistrzynię Polski i świata, międzynarodowe jury i właścicielkę gabinetów w Polsce oraz Miami.
           </p>
@@ -36,7 +36,7 @@ export default function Szkolenia() {
       <section className="mt-10 grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Eyebrow>Oferta szkoleniowa</Eyebrow>
-          <h2 className="font-display mt-4 text-4xl sm:text-5xl leading-[1.05]">Tematy, które budują zabiegowca</h2>
+          <h2 className="font-display type-h2 mt-4">Tematy, które budują zabiegowca</h2>
           <p className="mt-5 leading-relaxed text-espresso/72">
             Dubai Academy prowadzi szkolenia od technik podstawowych po masterclassy
             i szkołę medycyny estetycznej. Każdy temat łączy teorię, praktykę i bezpieczeństwo.
@@ -68,7 +68,7 @@ export default function Szkolenia() {
         ].map((c) => (
           <div key={c.title} className="rounded-[28px] bg-white p-6 shadow-lg shadow-espresso/5">
             <span className="grid size-12 place-items-center rounded-full bg-cream"><c.icon className="size-6 text-burgundy" /></span>
-            <h2 className="font-display text-2xl mt-4">{c.title}</h2>
+            <h2 className="font-display type-h3 mt-4">{c.title}</h2>
             <p className="mt-2 leading-relaxed text-espresso/70">{c.text}</p>
           </div>
         ))}
@@ -78,7 +78,7 @@ export default function Szkolenia() {
         <div className="grid lg:grid-cols-12">
           <div className="p-6 sm:p-10 lg:col-span-5">
             <BadgeCheck className="size-9 text-goldlight" />
-            <h2 className="font-display mt-4 text-4xl sm:text-5xl leading-[1.05]">Aplikuj do Dubai Academy</h2>
+            <h2 className="font-display type-h2 mt-4">Aplikuj do Dubai Academy</h2>
             <p className="mt-4 leading-relaxed text-ivory/85">
               Nie przyjmujemy zgłoszeń w ciemno. Odpowiedz na 6 krótkich pytań, a system oceni,
               który poziom szkolenia pasuje do Twojego zawodu i doświadczenia. Dopiero potem

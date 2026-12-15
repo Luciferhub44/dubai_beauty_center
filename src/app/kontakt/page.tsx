@@ -32,10 +32,10 @@ export default function Kontakt() {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <Eyebrow>Kontakt</Eyebrow>
-      <h1 className="font-display mt-4 text-[42px] sm:text-6xl lg:text-7xl leading-[0.98]">
+      <h1 className="font-display type-h1 mt-4">
         Poznań. Wągrowiec.<br /><span className="italic text-burgundy">Miami.</span>
       </h1>
-      <p className="mt-5 max-w-2xl text-lg leading-relaxed text-espresso/72">
+      <p className="mt-5 max-w-2xl type-lead text-espresso/72">
         Dwa gabinety w Polsce i praca w USA. Najszybsza droga do terminu to Booksy ,
         wybierasz zabieg i godzinę, a my potwierdzamy wizytę.
       </p>
@@ -48,7 +48,7 @@ export default function Kontakt() {
               {l.main && <span className="absolute left-4 top-4 rounded-full bg-burgundy px-4 py-2 text-xs font-bold text-white">Gabinet główny</span>}
             </div>
             <div className="p-7">
-              <h2 className="font-display text-3xl">{l.name}</h2>
+              <h2 className="font-display type-h3">{l.name}</h2>
               <ul className="mt-4 space-y-2.5 text-espresso/75">
                 <li className="flex gap-3"><MapPin className="size-5 shrink-0 text-burgundy" /> {l.address}</li>
                 <li className="flex gap-3"><Star className="size-5 shrink-0 text-gold" /> {l.rating}</li>
@@ -71,17 +71,17 @@ export default function Kontakt() {
       <section className="mt-10 grid gap-5 md:grid-cols-3">
         <a href={PHONE_HREF} className="rounded-[28px] bg-espresso p-7 text-ivory">
           <Phone className="size-7 text-goldlight" />
-          <h2 className="font-display text-2xl mt-4">Zadzwoń</h2>
+          <h2 className="font-display type-h3 mt-4">Zadzwoń</h2>
           <p className="mt-1 text-ivory/75">{PHONE}</p>
         </a>
         <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="rounded-[28px] bg-cream p-7">
           <Camera className="size-7 text-burgundy" />
-          <h2 className="font-display text-2xl mt-4">Instagram gabinetu</h2>
+          <h2 className="font-display type-h3 mt-4">Instagram gabinetu</h2>
           <p className="mt-1 text-espresso/70">@dubai_beauty_center · efekty i wolne terminy</p>
         </a>
         <a href={INSTAGRAM_OWNER} target="_blank" rel="noreferrer" className="rounded-[28px] bg-cream p-7">
           <Camera className="size-7 text-burgundy" />
-          <h2 className="font-display text-2xl mt-4">Ewelina prywatnie</h2>
+          <h2 className="font-display type-h3 mt-4">Ewelina prywatnie</h2>
           <p className="mt-1 text-espresso/70">@ewelina_zabiegowiec_ · szkolenia i kulisy</p>
         </a>
       </section>

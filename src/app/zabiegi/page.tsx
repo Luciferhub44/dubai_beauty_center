@@ -28,7 +28,7 @@ export default function Zabiegi() {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <Eyebrow>Zabiegi</Eyebrow>
       <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
-        <h1 className="font-display text-[42px] sm:text-6xl lg:text-7xl leading-[0.98] max-w-3xl">
+        <h1 className="font-display type-h1 max-w-3xl">
           Wybierz efekt.<br /><span className="italic text-burgundy">My dobierzemy technikę.</span>
         </h1>
         <p className="max-w-md text-espresso/70 leading-relaxed">
@@ -45,7 +45,7 @@ export default function Zabiegi() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Czego szukasz? Usta, BTX, lifting, egzosomy…"
-            className="w-full bg-transparent py-3.5 text-lg font-semibold outline-none placeholder:font-normal placeholder:text-espresso/45 sm:text-xl"
+            className="w-full bg-transparent py-3.5 text-lg font-semibold outline-none placeholder:font-normal placeholder:text-espresso/55 sm:text-xl"
             aria-label="Szukaj zabiegu lub usługi"
           />
           {query ? (
@@ -60,7 +60,7 @@ export default function Zabiegi() {
             <span className="hidden shrink-0 rounded-full bg-espresso px-6 py-3.5 font-bold text-ivory sm:block">Szukaj</span>
           )}
         </label>
-        <div className="mt-3 flex flex-wrap items-center gap-2 px-2 text-sm text-espresso/60">
+        <div className="mt-3 flex flex-wrap items-center gap-2 px-2 text-sm text-espresso/70">
           <span className="font-semibold">Popularne:</span>
           {["Usta", "BTX", "Wolumetria", "Lifting", "Egzosomy", "HIFU"].map((term) => (
             <button
@@ -86,7 +86,7 @@ export default function Zabiegi() {
               {c}
             </button>
           ))}
-          <span className="ml-auto hidden shrink-0 pl-4 text-sm font-semibold text-espresso/55 md:block">
+          <span className="ml-auto hidden shrink-0 pl-4 text-sm font-semibold text-espresso/68 md:block">
             {shown.length} {shown.length === 1 ? "zabieg" : "zabiegów"} · {priceRows.length} usług
           </span>
         </div>
@@ -106,15 +106,15 @@ export default function Zabiegi() {
 
       <section className="mt-12">
         <Eyebrow>Pełna oferta</Eyebrow>
-        <h2 className="font-display mt-3 text-4xl sm:text-5xl">Wszystkie usługi i ceny</h2>
-        <p className="mt-3 text-espresso/65">Ceny z Booksy, gabinet Owińska. Przycisk + dodaje usługę do planu wizyty.</p>
+        <h2 className="font-display type-h2 mt-3">Wszystkie usługi i ceny</h2>
+        <p className="mt-3 text-espresso/72">Ceny z Booksy, gabinet Owińska. Przycisk + dodaje usługę do planu wizyty.</p>
         <div className="mt-8 grid gap-x-10 gap-y-1 lg:grid-cols-2">
           {priceRows.map((s) => (
             <div key={`${s.category}-${s.name}`} className="flex items-center justify-between gap-4 border-b border-espresso/10 py-4">
               <div>
                 <p className="font-bold leading-snug">{s.name}</p>
-                <p className="text-sm text-espresso/55">{s.category} · {s.duration}</p>
-                {s.note && <p className="text-sm text-espresso/60 mt-1 max-w-md">{s.note}</p>}
+                <p className="text-sm text-espresso/68">{s.category} · {s.duration}</p>
+                {s.note && <p className="text-sm text-espresso/70 mt-1 max-w-md">{s.note}</p>}
               </div>
               <div className="flex items-center gap-3 shrink-0">
                 <span className="font-display text-xl whitespace-nowrap">{formatPLN(s.price)}</span>

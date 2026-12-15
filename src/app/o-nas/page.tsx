@@ -12,15 +12,15 @@ export default function ONas() {
       <div className="grid gap-8 lg:grid-cols-2 items-center">
         <div>
           <Eyebrow>About me · O mnie</Eyebrow>
-          <h1 className="font-display mt-4 text-[42px] sm:text-6xl lg:text-7xl leading-[0.98]">
+          <h1 className="font-display type-h1 mt-4">
             Ewelina<br /><span className="italic text-burgundy">Rybarczyk</span>
           </h1>
-          <p className="mt-5 text-lg leading-relaxed text-espresso/78">
+          <p className="mt-5 type-lead text-espresso/78">
             Kosmetolog, wielokrotna finalistka i medalistka mistrzostw Polski oraz świata w medycynie estetycznej.
             Specjalistka wolumetrii twarzy, trenerka, założycielka szkoły Dubai Academy w Poznaniu i członkini jury
             międzynarodowych mistrzostw w Warszawie.
           </p>
-          <p className="mt-4 text-lg leading-relaxed text-espresso/78">
+          <p className="mt-4 type-lead text-espresso/78">
             Pracuje jako zabiegowiec w Polsce i w USA. Jest CEO Dubai Beauty Center w Polsce,
             Dubai Glamour w Miami oraz DoReMi. Jej znak rozpoznawczy to face balancing:
             harmonia całej twarzy, naturalny efekt i proporcje dobrane do osoby, nie do trendu.
@@ -56,7 +56,7 @@ export default function ONas() {
         ].map((c) => (
           <div key={c.title} className="rounded-[28px] bg-cream p-6">
             <span className="grid size-12 place-items-center rounded-full bg-white"><c.icon className="size-6 text-burgundy" /></span>
-            <h2 className="font-display text-2xl mt-4">{c.title}</h2>
+            <h2 className="font-display type-h3 mt-4">{c.title}</h2>
             <p className="mt-2 leading-relaxed text-espresso/70">{c.text}</p>
           </div>
         ))}
@@ -65,11 +65,11 @@ export default function ONas() {
       <section className="mt-10 grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Eyebrow>Filozofia pracy</Eyebrow>
-          <h2 className="font-display mt-4 text-4xl sm:text-5xl leading-[1.05]">
+          <h2 className="font-display type-h2 mt-4">
             Naturalny efekt to nie przypadek. <span className="italic text-burgundy">To proporcje.</span>
           </h2>
         </div>
-        <div className="lg:col-span-7 space-y-5 text-lg leading-relaxed text-espresso/75">
+        <div className="lg:col-span-7 space-y-5 type-lead text-espresso/75">
           <p>
             W Dubai Beauty Center nie zaczynamy od pytania „ile mililitrów?”, tylko „co zmieni harmonię tej twarzy?”.
             Dlatego konsultacja i analiza skóry poprzedzają plan, a zabiegi łączymy: wolumetrię ze stymulacją,
@@ -83,7 +83,7 @@ export default function ONas() {
             {awards.map((a) => (
               <li key={a.title} className="flex gap-5 py-4 text-base">
                 <span className="font-display text-burgundy text-xl w-28 shrink-0">{a.place}</span>
-                <span><b className="block">{a.title}</b><span className="text-espresso/60">{a.detail}</span></span>
+                <span><b className="block">{a.title}</b><span className="text-espresso/70">{a.detail}</span></span>
               </li>
             ))}
           </ul>

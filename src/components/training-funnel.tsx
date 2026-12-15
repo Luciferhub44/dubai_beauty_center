@@ -101,14 +101,14 @@ export default function TrainingFunnel() {
         <p className="mx-auto mt-3 max-w-xl leading-relaxed text-espresso/72">{result.text}</p>
         <p className="mt-4 text-sm font-bold uppercase tracking-[0.2em] text-burgundy">Wynik kwalifikacji: {points}/100</p>
         <div className="mx-auto mt-6 max-w-xl rounded-3xl bg-cream p-5 text-left text-[15px] leading-relaxed whitespace-pre-line">{summary}</div>
-        <p className="mt-5 text-sm text-espresso/65">Ostatni krok: wyślij zgłoszenie do Dubai Academy. Dane trafią bezpośrednio do gabinetu.</p>
+        <p className="mt-5 text-sm text-espresso/72">Ostatni krok: wyślij zgłoszenie do Dubai Academy. Dane trafią bezpośrednio do gabinetu.</p>
         <div className="mt-5 flex flex-wrap justify-center gap-3">
           <a href={waLink} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-burgundy px-7 py-4 font-bold text-white transition hover:bg-espresso">
             <MessageCircle className="size-5" /> Wyślij przez WhatsApp
           </a>
           <button onClick={() => navigator.clipboard?.writeText(summary)} className="rounded-full border border-espresso/20 px-7 py-4 font-bold transition hover:bg-sand">Kopiuj zgłoszenie</button>
         </div>
-        <button onClick={() => { setA(initial); setStep(0); setDone(false); }} className="mt-6 text-sm font-semibold text-espresso/55 underline">
+        <button onClick={() => { setA(initial); setStep(0); setDone(false); }} className="mt-6 text-sm font-semibold text-espresso/68 underline">
           Wypełnij od nowa
         </button>
       </div>
@@ -118,7 +118,7 @@ export default function TrainingFunnel() {
   return (
     <div className="rounded-[32px] bg-white p-6 text-espresso shadow-xl shadow-espresso/10 sm:p-10">
       <div className="flex items-center justify-between gap-4">
-        <p className="text-xs font-bold uppercase tracking-[0.25em] text-burgundy">Krok {step + 1} z {STEPS.length}: {STEPS[step]}</p>
+        <p className="type-eyebrow text-burgundy">Krok {step + 1} z {STEPS.length}: {STEPS[step]}</p>
         <p className="text-sm font-semibold text-espresso/50">{Math.round(((step + 1) / STEPS.length) * 100)}%</p>
       </div>
       <div className="mt-3 h-2 overflow-hidden rounded-full bg-sand">
@@ -128,8 +128,8 @@ export default function TrainingFunnel() {
       <div className="mt-7">
         {step === 0 && (
           <>
-            <h3 className="font-display text-3xl">Kim jesteś zawodowo?</h3>
-            <p className="mt-2 text-espresso/65">Od tego zależy, które szkolenia możesz wykonać zgodnie z przepisami.</p>
+            <h3 className="font-display type-h3">Kim jesteś zawodowo?</h3>
+            <p className="mt-2 text-espresso/72">Od tego zależy, które szkolenia możesz wykonać zgodnie z przepisami.</p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {["Lekarz", "Pielęgniarka / położna", "Kosmetolog", "Kosmetyczka", "Studentka / student", "Inny zawód, zaczynam od zera"].map((o) => (
                 <Option key={o} selected={a.profession === o} onClick={() => set({ profession: o })}>{o}</Option>
@@ -139,8 +139,8 @@ export default function TrainingFunnel() {
         )}
         {step === 1 && (
           <>
-            <h3 className="font-display text-3xl">Jak długo pracujesz z klientkami?</h3>
-            <p className="mt-2 text-espresso/65">Dobierzemy poziom: podstawowy, zaawansowany albo masterclass.</p>
+            <h3 className="font-display type-h3">Jak długo pracujesz z klientkami?</h3>
+            <p className="mt-2 text-espresso/72">Dobierzemy poziom: podstawowy, zaawansowany albo masterclass.</p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {["Brak doświadczenia", "Do 1 roku", "1 do 3 lat", "3 do 5 lat", "Ponad 5 lat"].map((o) => (
                 <Option key={o} selected={a.experience === o} onClick={() => set({ experience: o })}>{o}</Option>
@@ -150,8 +150,8 @@ export default function TrainingFunnel() {
         )}
         {step === 2 && (
           <>
-            <h3 className="font-display text-3xl">Który temat Cię interesuje?</h3>
-            <p className="mt-2 text-espresso/65">Wybierz jeden główny temat. Resztę ustalimy na rozmowie kwalifikacyjnej.</p>
+            <h3 className="font-display type-h3">Który temat Cię interesuje?</h3>
+            <p className="mt-2 text-espresso/72">Wybierz jeden główny temat. Resztę ustalimy na rozmowie kwalifikacyjnej.</p>
             <div className="mt-5 flex flex-wrap gap-2.5">
               {trainingTopics.map((o) => (
                 <button
@@ -166,7 +166,7 @@ export default function TrainingFunnel() {
         )}
         {step === 3 && (
           <>
-            <h3 className="font-display text-3xl">Jak wygląda Twoja praktyka?</h3>
+            <h3 className="font-display type-h3">Jak wygląda Twoja praktyka?</h3>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {["Własny gabinet", "Pracuję w gabinecie", "Pracuję mobilnie", "Jeszcze nie pracuję z klientkami"].map((o) => (
                 <Option key={o} selected={a.practice === o} onClick={() => set({ practice: o })}>{o}</Option>
@@ -182,7 +182,7 @@ export default function TrainingFunnel() {
         )}
         {step === 4 && (
           <>
-            <h3 className="font-display text-3xl">Kiedy chcesz zacząć?</h3>
+            <h3 className="font-display type-h3">Kiedy chcesz zacząć?</h3>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {["Jak najszybciej", "W ciągu 1 do 3 miesięcy", "W ciągu 3 do 6 miesięcy", "Na razie rozeznanie"].map((o) => (
                 <Option key={o} selected={a.timeline === o} onClick={() => set({ timeline: o })}>{o}</Option>
@@ -198,8 +198,8 @@ export default function TrainingFunnel() {
         )}
         {step === 5 && (
           <>
-            <h3 className="font-display text-3xl">Gdzie mamy wysłać szczegóły?</h3>
-            <p className="mt-2 text-espresso/65">Program, terminy, cena i informacje o dofinansowaniu trafią do Ciebie po kwalifikacji.</p>
+            <h3 className="font-display type-h3">Gdzie mamy wysłać szczegóły?</h3>
+            <p className="mt-2 text-espresso/72">Program, terminy, cena i informacje o dofinansowaniu trafią do Ciebie po kwalifikacji.</p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {([
                 ["name", "Imię i nazwisko *", "text", "Anna Kowalska"],
