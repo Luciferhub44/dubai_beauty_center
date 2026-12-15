@@ -23,7 +23,7 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10">
         <div className="grid gap-4 lg:grid-cols-12">
           <div className="relative overflow-hidden rounded-[32px] bg-espresso text-ivory lg:col-span-8 min-h-[620px] flex flex-col">
-            <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/biz_photo/8e6eb57f1327403d88f6065292ee6f-dubai-beauty-center-biz-photo-35540fbafb0e4468842b223c05485f-booksy.jpeg" alt="Dubai Beauty Center — medycyna estetyczna" fill priority sizes="(max-width:1024px) 100vw, 66vw" className="object-cover object-[72%_center] opacity-90" />
+            <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/service_photos/900e1f4204684eedb351da6adb030669.jpeg" alt="Dubai Beauty Center — medycyna estetyczna" fill priority sizes="(max-width:1024px) 100vw, 66vw" className="object-cover object-[78%_center] opacity-90" />
             <div className="absolute inset-0 bg-gradient-to-r from-espresso via-espresso/72 to-transparent" />
             <div className="relative p-7 sm:p-12 flex flex-col h-full rise">
               <div className="flex flex-wrap gap-2">
@@ -171,7 +171,7 @@ export default function Home() {
                   <span className="absolute left-4 top-4 rounded-full bg-espresso/70 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur">Przed / Po</span>
                 </div>
                 <div className="p-6">
-                  <p className="text-[11px] font-bold tracking-[0.25em] uppercase text-gold">{r.area}</p>
+                  <p className="text-[11px] font-bold tracking-[0.25em] uppercase text-burgundy">{r.area}</p>
                   <h3 className="font-display text-2xl mt-1">{r.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-espresso/70">{r.text}</p>
                 </div>
@@ -271,9 +271,9 @@ export default function Home() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-20">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-12">
         <div className="relative overflow-hidden rounded-[36px] bg-burgundy text-ivory">
-          <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/225365/biz_photo/7e8fce294f8e4403b74398b9f57ca6-dubai-beauty-wagrowiec-biz-photo-89435bebf09348ebbe82cc7c9cfa5a-booksy.jpeg" alt="" fill sizes="100vw" className="object-cover object-[70%_center] opacity-45" />
+          <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/logo/78b535359c0e4a88bb6bfcc1dcebf4-dubai-beauty-center-logo-ed1ca717665a485db839d654c3eb61-booksy.jpeg" alt="" fill sizes="100vw" className="object-cover object-[82%_18%] opacity-40" />
           <div className="absolute inset-0 bg-gradient-to-r from-burgundy via-burgundy/85 to-transparent" />
           <div className="relative p-8 sm:p-14 max-w-2xl">
             <Eyebrow light>Zacznij od konsultacji</Eyebrow>

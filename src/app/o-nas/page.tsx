@@ -37,7 +37,7 @@ export default function ONas() {
             <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/logo/78b535359c0e4a88bb6bfcc1dcebf4-dubai-beauty-center-logo-ed1ca717665a485db839d654c3eb61-booksy.jpeg" alt="Dubai Beauty Center — logo" fill sizes="50vw" className="object-cover object-top" />
           </div>
           <div className="relative aspect-square overflow-hidden rounded-[28px]">
-            <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/biz_photo/8e6eb57f1327403d88f6065292ee6f-dubai-beauty-center-biz-photo-35540fbafb0e4468842b223c05485f-booksy.jpeg" alt="Medycyna estetyczna Dubai Beauty Center" fill sizes="50vw" className="object-cover" />
+            <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/service_photos/900e1f4204684eedb351da6adb030669.jpeg" alt="Medycyna estetyczna Dubai Beauty Center" fill sizes="50vw" className="object-cover" />
           </div>
         </div>
       </div>

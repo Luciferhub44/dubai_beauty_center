@@ -37,7 +37,7 @@ export default function Zabiegi() {
         </p>
       </div>
 
-      <div className="sticky top-[76px] z-30 mt-10 rounded-[24px] border border-espresso/10 bg-cream/95 p-3 backdrop-blur-xl shadow-lg shadow-espresso/5">
+      <div className="sticky top-16 z-30 mt-10 rounded-[24px] border border-espresso/10 bg-cream p-3 backdrop-blur-xl shadow-lg shadow-espresso/5">
         <div className="flex flex-col gap-3 md:flex-row md:items-center">
           <label className="flex flex-1 items-center gap-3 rounded-full bg-white px-5 py-3.5">
             <Search className="size-5 text-espresso/40" />
@@ -45,7 +45,7 @@ export default function Zabiegi() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Szukaj: usta, BTX, lifting, egzosomy…"
-              className="w-full bg-transparent font-semibold outline-none placeholder:text-espresso/40"
+              className="w-full bg-transparent font-semibold outline-none placeholder:text-espresso/60"
             />
           </label>
           <div className="flex gap-2 overflow-x-auto no-scrollbar">

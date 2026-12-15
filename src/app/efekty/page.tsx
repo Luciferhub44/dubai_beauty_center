@@ -20,9 +20,9 @@ export default function Efekty() {
       </div>
 
       <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {results.map((r, i) => (
-          <a key={r.title} href={r.href} target="_blank" rel="noreferrer" className={`group overflow-hidden rounded-[28px] bg-white shadow-lg shadow-espresso/5 ${i === 0 ? "md:col-span-2 xl:col-span-2" : ""}`}>
-            <div className={`relative overflow-hidden ${i === 0 ? "aspect-[16/10]" : "aspect-[4/3]"}`}>
+        {results.map((r) => (
+          <a key={r.title} href={r.href} target="_blank" rel="noreferrer" className={`group overflow-hidden rounded-[28px] bg-white shadow-lg shadow-espresso/5 `}>
+            <div className={`relative overflow-hidden aspect-[4/3]`}>
               <Image src={r.image} alt={`${r.title} — przed i po`} fill sizes="(max-width:768px) 100vw, 50vw" className="object-cover transition duration-700 group-hover:scale-105" />
               <span className="absolute left-4 top-4 rounded-full bg-espresso/70 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur">Przed / Po</span>
               <span className="absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-white text-espresso">
@@ -30,7 +30,7 @@ export default function Efekty() {
               </span>
             </div>
             <div className="p-6">
-              <p className="text-[11px] font-bold tracking-[0.25em] uppercase text-gold">{r.area}</p>
+              <p className="text-[11px] font-bold tracking-[0.25em] uppercase text-burgundy">{r.area}</p>
               <h2 className="font-display text-3xl mt-1">{r.title}</h2>
               <p className="mt-2 leading-relaxed text-espresso/70">{r.text}</p>
             </div>

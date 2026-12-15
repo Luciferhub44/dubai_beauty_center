@@ -13,7 +13,7 @@ const locations = [
     hours: "Wt, śr, pt 10:00–19:00 (grafik w Booksy)",
     booksy: BOOKSY,
     maps: "https://www.google.com/maps/search/?api=1&query=Dubai+Beauty+Center+Stawowa+1+Owi%C5%84ska",
-    img: "https://d375139ucebi94.cloudfront.net/region2/pl/223155/biz_photo/8e6eb57f1327403d88f6065292ee6f-dubai-beauty-center-biz-photo-35540fbafb0e4468842b223c05485f-booksy.jpeg",
+    img: "https://d375139ucebi94.cloudfront.net/region2/pl/223155/inspiration/30f49ca5cce945eeb99d0f000b8240-dubai-beauty-center-inspiration-7ba4f66a7fab4c098a5e25e89ca92d-booksy.jpeg",
     main: true,
   },
   {
@@ -23,7 +23,7 @@ const locations = [
     hours: "Grafik wizyt w Booksy",
     booksy: BOOKSY_WAGROWIEC,
     maps: "https://www.google.com/maps/search/?api=1&query=Dubai+Beauty+W%C4%85growiec+Pozna%C5%84ska+4",
-    img: "https://d375139ucebi94.cloudfront.net/region2/pl/225365/biz_photo/7e8fce294f8e4403b74398b9f57ca6-dubai-beauty-wagrowiec-biz-photo-89435bebf09348ebbe82cc7c9cfa5a-booksy.jpeg",
+    img: "https://d375139ucebi94.cloudfront.net/region2/pl/223155/service_photos/900e1f4204684eedb351da6adb030669.jpeg",
     main: false,
   },
 ];

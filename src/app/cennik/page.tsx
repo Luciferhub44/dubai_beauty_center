@@ -17,7 +17,7 @@ export default function Cennik() {
           Ceny bez<br /><span className="italic text-burgundy">gwiazdek.</span>
         </h1>
         <p className="max-w-md text-espresso/70 leading-relaxed">
-          {total} usług z aktualnego cennika Booksy gabinetu w Owińskiej. Ostateczny koszt ustalamy po konsultacji,
+          {total}{" "}usług z aktualnego cennika Booksy gabinetu w Owińskiej. Ostateczny koszt ustalamy po konsultacji,
           bo zależy od zakresu zabiegu.
         </p>
       </div>
@@ -28,7 +28,7 @@ export default function Cennik() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Szukaj usługi, np. usta, HIFU, egzosomy…"
-          className="w-full bg-transparent font-semibold outline-none placeholder:text-espresso/40"
+          className="w-full bg-transparent font-semibold outline-none placeholder:text-espresso/60"
         />
       </label>
 

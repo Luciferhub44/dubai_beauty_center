@@ -285,7 +285,7 @@ export const treatments: Treatment[] = [
     price: 5000,
     duration: "2 godz. 30 min",
     rating: "5.0",
-    image: "https://d375139ucebi94.cloudfront.net/region2/pl/223155/biz_photo/8e6eb57f1327403d88f6065292ee6f-dubai-beauty-center-biz-photo-35540fbafb0e4468842b223c05485f-booksy.jpeg",
+    image: "https://d375139ucebi94.cloudfront.net/region2/pl/225365/service_photos/7da53c1fce374ff4bcb3da3cc5f4030c.jpeg",
     tags: ["Lifting", "Pakiet premium"],
     headline: "Kompleksowe uniesienie owalu",
     description:
@@ -330,7 +330,7 @@ export const treatments: Treatment[] = [
     price: 1600,
     duration: "30 min",
     rating: "4.9",
-    image: "https://d375139ucebi94.cloudfront.net/region2/pl/223155/biz_photo/8e6eb57f1327403d88f6065292ee6f-dubai-beauty-center-biz-photo-35540fbafb0e4468842b223c05485f-booksy.jpeg",
+    image: "https://d375139ucebi94.cloudfront.net/region2/pl/225365/service_photos/7da53c1fce374ff4bcb3da3cc5f4030c.jpeg",
     tags: ["HIFU", "Bez igieł"],
     headline: "Lifting ultradźwiękami",
     description:

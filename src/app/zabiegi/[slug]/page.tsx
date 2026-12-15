@@ -32,7 +32,7 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
           <div className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-espresso/20" />
           <div className="absolute top-5 left-5 flex gap-2">
             {t.tags.map((tag) => (
-              <span key={tag} className="rounded-full bg-white/25 px-4 py-2 text-xs font-bold text-white backdrop-blur">{tag}</span>
+              <span key={tag} className="rounded-full bg-espresso/55 px-4 py-2 text-xs font-bold text-white backdrop-blur">{tag}</span>
             ))}
           </div>
           <div className="absolute bottom-0 p-7 text-ivory">
