@@ -4,7 +4,7 @@ import { BOOKSY, BOOKSY_WAGROWIEC, reviews, type Review } from "@/lib/reviews";
 
 function ReviewCard({ r }: { r: Review }) {
   return (
-    <figure className="flex w-[82vw] max-w-[400px] shrink-0 flex-col rounded-[28px] bg-white p-6 shadow-lg shadow-espresso/5 sm:w-[400px]">
+    <figure className="flex w-[78vw] max-w-[320px] shrink-0 flex-col rounded-[24px] bg-white p-5 shadow-lg shadow-espresso/5 sm:w-[320px]">
       <div className="flex items-center justify-between gap-3">
         <span className="flex gap-0.5" aria-label={`${r.stars} na 5 gwiazdek`}>
           {Array.from({ length: 5 }).map((_, s) => (
@@ -15,10 +15,10 @@ function ReviewCard({ r }: { r: Review }) {
           <BadgeCheck className="size-3.5" /> Potwierdzony klient Booksy
         </span>
       </div>
-      <blockquote className="mt-4 flex-1 leading-relaxed text-espresso/82">„{r.text}”</blockquote>
-      <figcaption className="mt-5 border-t border-espresso/8 pt-4">
-        <span className="font-display text-lg">{r.name}</span>
-        <span className="block text-sm text-espresso/65">
+      <blockquote className="mt-3 flex-1 text-[15px] leading-relaxed text-espresso/82">„{r.text}”</blockquote>
+      <figcaption className="mt-4 border-t border-espresso/8 pt-3">
+        <span className="font-display text-base">{r.name}</span>
+        <span className="block text-[13px] text-espresso/65">
           {r.service} · {r.location}
         </span>
       </figcaption>
@@ -54,13 +54,13 @@ export default function Reviews({ limit = 12 }: { limit?: number }) {
       </div>
 
       {/* Testimonial marquee, pattern reference: 21st.dev magicui marquee */}
-      <div className="marquee-paused marquee-mask mt-8 space-y-5 overflow-hidden">
-        <div className="animate-marquee flex w-max gap-5 pr-5">
+      <div className="marquee-paused marquee-mask mt-8 space-y-4 overflow-hidden">
+        <div className="animate-marquee flex w-max gap-4 pr-4">
           {[...rowA, ...rowA].map((r, i) => (
             <ReviewCard key={`a-${i}`} r={r} />
           ))}
         </div>
-        <div className="animate-marquee-rev hidden w-max gap-5 pr-5 sm:flex">
+        <div className="animate-marquee-rev hidden w-max gap-4 pr-4 sm:flex">
           {[...rowB, ...rowB].map((r, i) => (
             <ReviewCard key={`b-${i}`} r={r} />
           ))}
