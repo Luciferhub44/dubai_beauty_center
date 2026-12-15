@@ -1,0 +1,249 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { CalendarCheck, Menu, MoonStar, Phone, ShoppingBag, Trash2, X } from "lucide-react";
+import { BOOKSY, INSTAGRAM, PHONE, PHONE_HREF, formatPLN } from "@/lib/data";
+
+export type PlanItem = { name: string; price: number; duration: string };
+const KEY = "dbc-plan";
+
+export function getPlan(): PlanItem[] {
+  try {
+    return JSON.parse(localStorage.getItem(KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+export function addToPlan(item: PlanItem) {
+  const plan = getPlan();
+  if (!plan.some((p) => p.name === item.name)) plan.push(item);
+  localStorage.setItem(KEY, JSON.stringify(plan));
+  window.dispatchEvent(new Event("dbc-plan"));
+}
+
+const nav = [
+  ["Zabiegi", "/zabiegi"],
+  ["Efekty", "/efekty"],
+  ["O nas", "/o-nas"],
+  ["Szkolenia", "/szkolenia"],
+  ["Cennik", "/cennik"],
+  ["Kontakt", "/kontakt"],
+] as const;
+
+export function Logo({ light = false }: { light?: boolean }) {
+  return (
+    <Link href="/" className="flex items-center gap-2.5 shrink-0">
+      <span className="grid size-10 place-items-center rounded-full bg-burgundy text-goldlight">
+        <MoonStar className="size-5" />
+      </span>
+      <span className={`leading-none ${light ? "text-ivory" : "text-espresso"}`}>
+        <span className="font-display block text-[19px] font-semibold tracking-[0.18em]">DUBAI</span>
+        <span className="block text-[9px] font-bold tracking-[0.34em] opacity-70">BEAUTY CENTER</span>
+      </span>
+    </Link>
+  );
+}
+
+export function Header() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [planCount, setPlanCount] = useState(0);
+  const [planOpen, setPlanOpen] = useState(false);
+  const [plan, setPlan] = useState<PlanItem[]>([]);
+
+  useEffect(() => {
+    const sync = () => {
+      const p = getPlan();
+      setPlan(p);
+      setPlanCount(p.length);
+    };
+    sync();
+    window.addEventListener("dbc-plan", sync);
+    return () => window.removeEventListener("dbc-plan", sync);
+  }, []);
+
+  const total = plan.reduce((a, p) => a + p.price, 0);
+
+  return (
+    <>
+      <div className="bg-espresso text-ivory text-center text-[11px] sm:text-xs font-semibold tracking-[0.14em] uppercase py-2 px-4">
+        Mistrzyni Polski i Świata · Poznań — Wągrowiec — Miami ·{" "}
+        <a href={BOOKSY} target="_blank" rel="noreferrer" className="text-goldlight underline underline-offset-4">
+          Umów wizytę w Booksy
+        </a>
+      </div>
+      <header className="sticky top-0 z-40 border-b border-espresso/10 bg-ivory/90 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+          <Logo />
+          <nav className="hidden lg:flex items-center gap-7 text-sm font-semibold">
+            {nav.map(([label, href]) => (
+              <Link
+                key={href}
+                href={href}
+                className={pathname.startsWith(href) ? "text-burgundy" : "text-espresso/75 hover:text-espresso"}
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <div className="flex items-center gap-2">
+            <a href={PHONE_HREF} className="hidden md:flex items-center gap-2 text-sm font-bold mr-1">
+              <Phone className="size-4 text-burgundy" /> {PHONE}
+            </a>
+            <button
+              onClick={() => setPlanOpen(true)}
+              className="relative grid size-11 place-items-center rounded-full border border-espresso/15 bg-cream"
+              aria-label="Twój plan wizyty"
+            >
+              <ShoppingBag className="size-5" />
+              {planCount > 0 && (
+                <span className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-burgundy text-[11px] font-bold text-white">
+                  {planCount}
+                </span>
+              )}
+            </button>
+            <a
+              href={BOOKSY}
+              target="_blank"
+              rel="noreferrer"
+              className="hidden sm:inline-flex items-center gap-2 rounded-full bg-espresso px-5 py-3 text-sm font-bold text-ivory hover:bg-burgundy transition"
+            >
+              <CalendarCheck className="size-4" /> Umów wizytę
+            </a>
+            <button onClick={() => setOpen(!open)} className="lg:hidden grid size-11 place-items-center rounded-full border border-espresso/15 bg-cream" aria-label="Menu">
+              {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            </button>
+          </div>
+        </div>
+        {open && (
+          <nav className="lg:hidden border-t border-espresso/10 bg-cream px-6 py-4 flex flex-col gap-1">
+            {nav.map(([label, href]) => (
+              <Link key={href} href={href} onClick={() => setOpen(false)} className="py-2.5 font-display text-2xl">
+                {label}
+              </Link>
+            ))}
+            <a href={BOOKSY} target="_blank" rel="noreferrer" className="mt-3 rounded-full bg-burgundy py-3.5 text-center font-bold text-white">
+              Umów wizytę w Booksy
+            </a>
+          </nav>
+        )}
+      </header>
+
+      {planOpen && (
+        <div className="fixed inset-0 z-50">
+          <button className="absolute inset-0 bg-espresso/60 backdrop-blur-sm" onClick={() => setPlanOpen(false)} aria-label="Zamknij" />
+          <aside className="absolute right-0 top-0 h-full w-full max-w-md bg-cream p-6 shadow-2xl overflow-y-auto">
+            <div className="flex items-start justify-between">
+              <div>
+                <p className="text-xs font-bold tracking-[0.25em] uppercase text-gold">Plan wizyty</p>
+                <h2 className="font-display text-3xl mt-1">Twoje zabiegi</h2>
+              </div>
+              <button onClick={() => setPlanOpen(false)} className="grid size-10 place-items-center rounded-full border border-espresso/15" aria-label="Zamknij plan">
+                <X className="size-5" />
+              </button>
+            </div>
+            {plan.length === 0 ? (
+              <p className="mt-8 text-espresso/70 leading-relaxed">
+                Plan jest pusty. Dodaj zabiegi z kart na stronie Zabiegi, a policzymy orientacyjny koszt i czas wizyty.
+              </p>
+            ) : (
+              <>
+                <ul className="mt-6 space-y-3">
+                  {plan.map((p) => (
+                    <li key={p.name} className="flex items-center justify-between gap-3 rounded-2xl bg-ivory p-4">
+                      <div>
+                        <p className="font-bold leading-snug">{p.name}</p>
+                        <p className="text-sm text-espresso/60">{p.duration}</p>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="font-display text-lg whitespace-nowrap">{formatPLN(p.price)}</span>
+                        <button
+                          aria-label={`Usuń ${p.name}`}
+                          onClick={() => {
+                            const next = plan.filter((x) => x.name !== p.name);
+                            localStorage.setItem(KEY, JSON.stringify(next));
+                            window.dispatchEvent(new Event("dbc-plan"));
+                          }}
+                          className="text-espresso/40 hover:text-burgundy"
+                        >
+                          <Trash2 className="size-4" />
+                        </button>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-6 flex justify-between border-t border-espresso/10 pt-4 text-lg">
+                  <span className="font-semibold">Orientacyjnie razem</span>
+                  <span className="font-display text-2xl">{formatPLN(total)}</span>
+                </div>
+                <p className="mt-2 text-sm text-espresso/60">
+                  Ostateczny plan i koszt ustalamy na konsultacji. Nie każdy zabieg da się wykonać na jednej wizycie.
+                </p>
+                <a href={BOOKSY} target="_blank" rel="noreferrer" className="mt-6 block rounded-full bg-burgundy py-4 text-center font-bold text-white">
+                  Zarezerwuj termin w Booksy
+                </a>
+                <a href={PHONE_HREF} className="mt-3 block rounded-full border border-espresso/20 py-4 text-center font-bold">
+                  Zadzwoń: {PHONE}
+                </a>
+              </>
+            )}
+          </aside>
+        </div>
+      )}
+
+      <a
+        href={BOOKSY}
+        target="_blank"
+        rel="noreferrer"
+        className="fixed bottom-4 left-4 right-4 z-40 sm:hidden rounded-full bg-burgundy py-4 text-center font-bold text-white shadow-2xl"
+      >
+        Umów wizytę · Booksy
+      </a>
+    </>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="bg-espresso text-ivory mt-0 pb-24 sm:pb-0">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 grid gap-10 md:grid-cols-4">
+        <div className="md:col-span-2">
+          <Logo light />
+          <p className="mt-5 max-w-md text-ivory/70 leading-relaxed">
+            Medycyna estetyczna prowadzona przez mistrzynię Polski i świata. Wolumetria, usta, BTX, lifting i szkolenia
+            Dubai Academy — Poznań, Wągrowiec, Miami.
+          </p>
+          <p className="mt-4 text-sm text-goldlight font-semibold">★ 4.9 w Booksy (Owińska) · ★ 5.0 (Wągrowiec)</p>
+        </div>
+        <div>
+          <h3 className="text-xs font-bold tracking-[0.25em] uppercase text-goldlight">Na skróty</h3>
+          <ul className="mt-4 space-y-2.5 text-ivory/80">
+            {nav.map(([label, href]) => (
+              <li key={href}>
+                <Link href={href} className="hover:text-white">{label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className="text-xs font-bold tracking-[0.25em] uppercase text-goldlight">Kontakt</h3>
+          <ul className="mt-4 space-y-2.5 text-ivory/80">
+            <li>Owińska, ul. Stawowa 1<br />62-004, koło Poznania</li>
+            <li>Wągrowiec, ul. Poznańska 4</li>
+            <li><a href={PHONE_HREF} className="font-bold text-white">{PHONE}</a></li>
+            <li><a href={INSTAGRAM} target="_blank" rel="noreferrer" className="hover:text-white">@dubai_beauty_center</a></li>
+            <li><a href={BOOKSY} target="_blank" rel="noreferrer" className="hover:text-white">Rezerwacja Booksy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-white/10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 text-xs text-ivory/50 flex flex-wrap gap-3 justify-between">
+          <span>© 2026 Dubai Beauty Center · Ewelina Rybarczyk</span>
+          <span>Ceny z cennika Booksy. Efekty zabiegów są indywidualne.</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
