@@ -9,8 +9,8 @@ import { addToPlan } from "./chrome";
 
 export function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return (
-    <p className={`flex items-center gap-3 text-[11px] font-bold tracking-[0.3em] uppercase ${light ? "text-goldlight" : "text-burgundy"}`}>
-      <span className="h-px w-10 bg-gold" /> {children}
+    <p className={`text-[11px] font-bold tracking-[0.3em] uppercase ${light ? "text-goldlight" : "text-burgundy"}`}>
+      {children}
     </p>
   );
 }

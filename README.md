@@ -1,6 +1,6 @@
 # Dubai Beauty Center
 
-Premium multi-page web application for Dubai Beauty Center (Ewelina Rybarczyk) —
+Premium multi-page web application for Dubai Beauty Center (Ewelina Rybarczyk) ,
 aesthetic medicine in Owińska near Poznań, Wągrowiec and Miami, plus Dubai Academy training.
 
 Built from live research on @dubai_beauty_center (pinned posts incl. the 11-slide
@@ -11,12 +11,12 @@ Built from live research on @dubai_beauty_center (pinned posts incl. the 11-slid
 - Next.js (App Router) + TypeScript
 - Tailwind CSS v4
 - lucide-react icons
-- Fraunces display serif + Manrope
+- Veroland display font (CDNFonts) with Fraunces fallback for Polish diacritics, Manrope body
 
 ## Pages
 
-- `/` home — champion-led hero, concerns bento, featured treatments, results, owner, training, FAQ
-- `/zabiegi` treatments — search, category filters, Lumora-style service cards, full price list, visit planner
+- `/` home, champion-led hero, concerns bento, featured treatments, results, owner, training, FAQ
+- `/zabiegi` treatments, search, category filters, Lumora-style service cards, full price list, visit planner
 - `/zabiegi/[slug]` 12 individual treatment pages
 - `/efekty` before/after gallery from the clinic's real work
 - `/o-nas` Ewelina Rybarczyk biography and awards

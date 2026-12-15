@@ -69,7 +69,7 @@ export function Header() {
   return (
     <>
       <div className="bg-espresso text-ivory text-center text-[11px] sm:text-xs font-semibold tracking-[0.14em] uppercase py-2 px-4">
-        Mistrzyni Polski i Świata · Poznań — Wągrowiec — Miami ·{" "}
+        Mistrzyni Polski i Świata · Poznań, Wągrowiec, Miami ·{" "}
         <a href={BOOKSY} target="_blank" rel="noreferrer" className="text-goldlight underline underline-offset-4">
           Umów wizytę w Booksy
         </a>
@@ -213,7 +213,7 @@ export function Footer() {
           <Logo light />
           <p className="mt-5 max-w-md text-ivory/70 leading-relaxed">
             Medycyna estetyczna prowadzona przez mistrzynię Polski i świata. Wolumetria, usta, BTX, lifting i szkolenia
-            Dubai Academy — Poznań, Wągrowiec, Miami.
+            Dubai Academy. Poznań, Wągrowiec, Miami.
           </p>
           <p className="mt-4 text-sm text-goldlight font-semibold">★ 4.9 w Booksy (Owińska) · ★ 5.0 (Wągrowiec)</p>
         </div>

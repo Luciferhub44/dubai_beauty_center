@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { ArrowLink, Eyebrow, GhostLink } from "@/components/cards";
 import { BOOKSY, INSTAGRAM, results } from "@/lib/data";
 
@@ -14,27 +14,23 @@ export default function Efekty() {
           Przed i po.<br /><span className="italic text-burgundy">Prawdziwa praca.</span>
         </h1>
         <p className="max-w-md text-espresso/70 leading-relaxed">
-          Zdjęcia z gabinetu i profilu @dubai_beauty_center. Kliknij kartę, aby zobaczyć więcej na Instagramie,
-          gdzie regularnie publikujemy efekty wygojone.
+          Zdjęcia z gabinetu i profilu @dubai_beauty_center, gdzie regularnie publikujemy też efekty wygojone.
         </p>
       </div>
 
       <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {results.map((r) => (
-          <a key={r.title} href={r.href} target="_blank" rel="noreferrer" className={`group overflow-hidden rounded-[28px] bg-white shadow-lg shadow-espresso/5 `}>
+          <article key={r.title} className="group overflow-hidden rounded-[28px] bg-white shadow-lg shadow-espresso/5">
             <div className={`relative overflow-hidden aspect-[4/3]`}>
-              <Image src={r.image} alt={`${r.title} — przed i po`} fill sizes="(max-width:768px) 100vw, 50vw" className="object-cover transition duration-700 group-hover:scale-105" />
+              <Image src={r.image} alt={`${r.title}, przed i po`} fill sizes="(max-width:768px) 100vw, 50vw" className="object-cover transition duration-700 group-hover:scale-105" />
               <span className="absolute left-4 top-4 rounded-full bg-espresso/70 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur">Przed / Po</span>
-              <span className="absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-white text-espresso">
-                <ArrowUpRight className="size-5" />
-              </span>
             </div>
             <div className="p-6">
               <p className="text-[11px] font-bold tracking-[0.25em] uppercase text-burgundy">{r.area}</p>
               <h2 className="font-display text-3xl mt-1">{r.title}</h2>
               <p className="mt-2 leading-relaxed text-espresso/70">{r.text}</p>
             </div>
-          </a>
+          </article>
         ))}
       </div>
 

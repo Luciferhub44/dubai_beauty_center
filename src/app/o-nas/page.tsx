@@ -3,7 +3,7 @@ import { Award, Globe2, GraduationCap, Trophy } from "lucide-react";
 import { ArrowLink, Eyebrow, GhostLink } from "@/components/cards";
 import { BOOKSY, INSTAGRAM_OWNER, awards } from "@/lib/data";
 
-export const metadata = { title: "O nas — Ewelina Rybarczyk", description: "Ewelina Rybarczyk: mistrzyni Polski i świata w medycynie estetycznej, międzynarodowe jury, założycielka Dubai Academy." };
+export const metadata = { title: "O nas, Ewelina Rybarczyk", description: "Ewelina Rybarczyk: mistrzyni Polski i świata w medycynie estetycznej, międzynarodowe jury, założycielka Dubai Academy." };
 
 export default function ONas() {
   return (
@@ -34,7 +34,7 @@ export default function ONas() {
             <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/inspiration/30f49ca5cce945eeb99d0f000b8240-dubai-beauty-center-inspiration-7ba4f66a7fab4c098a5e25e89ca92d-booksy.jpeg" alt="Ewelina Rybarczyk" fill priority sizes="(max-width:1024px) 100vw, 50vw" className="object-cover object-[center_18%]" />
           </div>
           <div className="relative aspect-square overflow-hidden rounded-[28px]">
-            <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/logo/78b535359c0e4a88bb6bfcc1dcebf4-dubai-beauty-center-logo-ed1ca717665a485db839d654c3eb61-booksy.jpeg" alt="Dubai Beauty Center — logo" fill sizes="50vw" className="object-cover object-top" />
+            <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/logo/78b535359c0e4a88bb6bfcc1dcebf4-dubai-beauty-center-logo-ed1ca717665a485db839d654c3eb61-booksy.jpeg" alt="Dubai Beauty Center, logo" fill sizes="50vw" className="object-cover object-top" />
           </div>
           <div className="relative aspect-square overflow-hidden rounded-[28px]">
             <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/service_photos/900e1f4204684eedb351da6adb030669.jpeg" alt="Medycyna estetyczna Dubai Beauty Center" fill sizes="50vw" className="object-cover" />
@@ -72,7 +72,7 @@ export default function ONas() {
           </p>
           <p>
             Ta sama zasada obowiązuje w szkoleniach Dubai Academy. Zabiegowiec ma rozumieć anatomię,
-            powikłania i biznes gabinetu — nie tylko powtarzać schemat z jednodniowego warsztatu.
+            powikłania i biznes gabinetu, nie tylko powtarzać schemat z jednodniowego warsztatu.
           </p>
           <ul className="divide-y divide-espresso/10 border-y border-espresso/10">
             {awards.map((a) => (

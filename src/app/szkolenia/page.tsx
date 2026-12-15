@@ -10,7 +10,7 @@ export default function Szkolenia() {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
       <div className="relative overflow-hidden rounded-[36px] bg-espresso text-ivory">
-        <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/inspiration/30f49ca5cce945eeb99d0f000b8240-dubai-beauty-center-inspiration-7ba4f66a7fab4c098a5e25e89ca92d-booksy.jpeg" alt="Ewelina Rybarczyk — trenerka Dubai Academy" fill priority sizes="100vw" className="object-cover object-[78%_15%] opacity-95" />
+        <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/inspiration/30f49ca5cce945eeb99d0f000b8240-dubai-beauty-center-inspiration-7ba4f66a7fab4c098a5e25e89ca92d-booksy.jpeg" alt="Ewelina Rybarczyk, trenerka Dubai Academy" fill priority sizes="100vw" className="object-cover object-[78%_15%] opacity-95" />
         <div className="absolute inset-0 bg-gradient-to-r from-espresso via-espresso/72 to-espresso/10" />
         <div className="relative max-w-3xl p-8 sm:p-14">
           <Eyebrow light>Dubai Academy · Poznań</Eyebrow>
@@ -54,7 +54,7 @@ export default function Szkolenia() {
         {[
           { icon: BookOpenCheck, title: "Kompleksowo, nie jednodniowo", text: "Techniki, anatomia, przepisy i przygotowanie do samodzielnej pracy w gabinecie." },
           { icon: ShieldAlert, title: "Powikłania bez tabu", text: "Pierwsza pomoc, hialuronidaza i procedury bezpieczeństwa jako osobny, obowiązkowy temat." },
-          { icon: BriefcaseBusiness, title: "Biznes gabinetu", text: "Marka osobista, oferta, ceny i pozyskiwanie klientek — wiedza właścicielki 3 gabinetów." },
+          { icon: BriefcaseBusiness, title: "Biznes gabinetu", text: "Marka osobista, oferta, ceny i pozyskiwanie klientek, wiedza właścicielki 3 gabinetów." },
           { icon: Users, title: "Praktyka pod okiem mistrzyni", text: "Korekta ręki i decyzji zabiegowych przez osobę z podium mistrzostw świata." },
         ].map((c) => (
           <div key={c.title} className="rounded-[28px] bg-white p-7 shadow-lg shadow-espresso/5">
@@ -79,7 +79,7 @@ export default function Szkolenia() {
           </div>
         </div>
         <div className="relative min-h-[340px]">
-          <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/service_photos/9d6581a769fd498eb89c4ccff1aa9ed1.jpeg" alt="Praktyka zabiegowa — modelowanie ust" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
+          <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/service_photos/9d6581a769fd498eb89c4ccff1aa9ed1.jpeg" alt="Praktyka zabiegowa, modelowanie ust" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
         </div>
       </section>
     </div>

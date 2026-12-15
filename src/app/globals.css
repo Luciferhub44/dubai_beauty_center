@@ -1,3 +1,4 @@
+@import url("https://fonts.cdnfonts.com/css/veroland");
 @import "tailwindcss";
 
 @theme {
@@ -10,7 +11,7 @@
   --color-gold: #b98f52;
   --color-goldlight: #d9bc8a;
   --color-sage: #7a8471;
-  --font-display: var(--font-fraunces);
+  --font-display: "VEROLAND", var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-manrope);
 }
 
@@ -18,7 +19,7 @@ html { scroll-behavior: smooth; }
 body { background: var(--color-ivory); color: var(--color-espresso); font-family: var(--font-manrope), system-ui, sans-serif; }
 ::selection { background: #5c1f24; color: #f6efe6; }
 
-.font-display { font-family: var(--font-fraunces), Georgia, serif; }
+.font-display { font-family: "VEROLAND", var(--font-fraunces), Georgia, serif; letter-spacing: 0.01em; }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }

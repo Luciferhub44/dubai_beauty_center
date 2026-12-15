@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Award, CalendarCheck, MapPin, Sparkles, Star, Trophy } from "lucide-react";
+import { ArrowUpRight, Award, CalendarCheck, MapPin, Star, Trophy } from "lucide-react";
 import { ArrowLink, Eyebrow, GhostLink, ServiceCard } from "@/components/cards";
 import { BOOKSY, INSTAGRAM, awards, faqs, results, treatments, trainingTopics } from "@/lib/data";
 
@@ -19,11 +19,11 @@ export default function Home() {
   const featured = treatments.slice(0, 6);
   return (
     <>
-      {/* HERO — DermaCare bento, Dubai identity */}
+      {/* HERO, DermaCare bento, Dubai identity */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10">
         <div className="grid gap-4 lg:grid-cols-12">
           <div className="relative overflow-hidden rounded-[32px] bg-espresso text-ivory lg:col-span-8 min-h-[620px] flex flex-col">
-            <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/service_photos/900e1f4204684eedb351da6adb030669.jpeg" alt="Dubai Beauty Center — medycyna estetyczna" fill priority sizes="(max-width:1024px) 100vw, 66vw" className="object-cover object-[78%_center] opacity-90" />
+            <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/service_photos/900e1f4204684eedb351da6adb030669.jpeg" alt="Dubai Beauty Center, medycyna estetyczna" fill priority sizes="(max-width:1024px) 100vw, 66vw" className="object-cover object-[78%_center] opacity-90" />
             <div className="absolute inset-0 bg-gradient-to-r from-espresso via-espresso/72 to-transparent" />
             <div className="relative p-7 sm:p-12 flex flex-col h-full rise">
               <div className="flex flex-wrap gap-2">
@@ -36,7 +36,7 @@ export default function Home() {
                 <span className="block italic text-goldlight">mistrzowskiej.</span>
               </h1>
               <p className="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-ivory/85">
-                Wolumetria, usta i lifting w wykonaniu Eweliny Rybarczyk — specjalistki face balancing,
+                Wolumetria, usta i lifting w wykonaniu Eweliny Rybarczyk, specjalistki face balancing,
                 która szkoli zabiegowców i zasiada w jury międzynarodowych mistrzostw.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
@@ -82,7 +82,7 @@ export default function Home() {
             <div key={dup} className="flex shrink-0 items-center">
               {marquee.map((m) => (
                 <span key={`${dup}-${m}`} className="flex items-center gap-6 px-6 font-display text-xl whitespace-nowrap">
-                  {m} <Sparkles className="size-4 text-gold" />
+                  {m} <span className="size-1.5 rounded-full bg-gold" aria-hidden />
                 </span>
               ))}
             </div>
@@ -155,7 +155,7 @@ export default function Home() {
             <Eyebrow>Efekty</Eyebrow>
             <h2 className="font-display mt-4 text-4xl sm:text-5xl leading-[1.05]">Przed i po.<br /><span className="italic text-burgundy">Bez filtrów.</span></h2>
             <p className="mt-5 text-espresso/70 leading-relaxed">
-              Prawdziwe prace z gabinetu i profilu @dubai_beauty_center. Efekty są indywidualne —
+              Prawdziwe prace z gabinetu i profilu @dubai_beauty_center. Efekty są indywidualne ,
               dlatego każdy plan zaczyna się od konsultacji, a nie od zdjęcia z internetu.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -165,9 +165,9 @@ export default function Home() {
           </div>
           <div className="lg:col-span-8 grid gap-5 sm:grid-cols-2">
             {results.slice(0, 4).map((r) => (
-              <a key={r.title} href={r.href} target="_blank" rel="noreferrer" className="group overflow-hidden rounded-[28px] bg-white shadow-lg shadow-espresso/5">
+              <article key={r.title} className="group overflow-hidden rounded-[28px] bg-white shadow-lg shadow-espresso/5">
                 <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image src={r.image} alt={`${r.title} — efekt zabiegu`} fill sizes="(max-width:768px) 100vw, 40vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                  <Image src={r.image} alt={`${r.title}, efekt zabiegu`} fill sizes="(max-width:768px) 100vw, 40vw" className="object-cover transition duration-700 group-hover:scale-105" />
                   <span className="absolute left-4 top-4 rounded-full bg-espresso/70 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur">Przed / Po</span>
                 </div>
                 <div className="p-6">
@@ -175,7 +175,7 @@ export default function Home() {
                   <h3 className="font-display text-2xl mt-1">{r.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-espresso/70">{r.text}</p>
                 </div>
-              </a>
+              </article>
             ))}
           </div>
         </div>
@@ -255,7 +255,7 @@ export default function Home() {
         <div className="lg:col-span-5">
           <Eyebrow>FAQ</Eyebrow>
           <h2 className="font-display mt-4 text-4xl sm:text-5xl leading-[1.05]">Pytania, które słyszymy najczęściej</h2>
-          <p className="mt-5 text-espresso/70 leading-relaxed">Nie znalazłaś odpowiedzi? Zadzwoń albo napisz na Instagramie — odpowiadamy konkretnie, bez sprzedażowego ciśnienia.</p>
+          <p className="mt-5 text-espresso/70 leading-relaxed">Nie znalazłaś odpowiedzi? Zadzwoń albo napisz na Instagramie, odpowiadamy konkretnie, bez sprzedażowego ciśnienia.</p>
         </div>
         <div className="lg:col-span-7 divide-y divide-espresso/10 border-y border-espresso/10">
           {faqs.map((f, i) => (
@@ -279,7 +279,7 @@ export default function Home() {
             <Eyebrow light>Zacznij od konsultacji</Eyebrow>
             <h2 className="font-display mt-4 text-4xl sm:text-6xl leading-[1.02]">Twoja twarz. Plan mistrzyni.</h2>
             <p className="mt-5 text-lg text-ivory/85 leading-relaxed">
-              Konsultacja 120 zł, 30 minut. Wychodzisz z planem, ceną i terminem — albo z uczciwą informacją, że zabieg nie jest Ci potrzebny.
+              Konsultacja 120 zł, 30 minut. Wychodzisz z planem, ceną i terminem, albo z uczciwą informacją, że zabieg nie jest Ci potrzebny.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={BOOKSY} target="_blank" rel="noreferrer" className="rounded-full bg-white px-7 py-4 font-bold text-espresso hover:bg-goldlight transition">Umów wizytę w Booksy</a>

@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const t = treatments.find((x) => x.slug === slug);
   return t
-    ? { title: `${t.name} — ${formatPLN(t.price)}`, description: t.description }
+    ? { title: `${t.name}, ${formatPLN(t.price)}`, description: t.description }
     : {};
 }
 

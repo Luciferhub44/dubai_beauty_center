@@ -16,13 +16,13 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL("https://dubai-beauty-center.vercel.app"),
   title: {
-    default: "Dubai Beauty Center | Medycyna estetyczna Poznań — Ewelina Rybarczyk",
+    default: "Dubai Beauty Center | Medycyna estetyczna Poznań, Ewelina Rybarczyk",
     template: "%s | Dubai Beauty Center",
   },
   description:
     "Wolumetria, modelowanie ust, BTX, lifting i szkolenia Dubai Academy. Mistrzyni Polski i świata, międzynarodowe jury. Owińska koło Poznania, Wągrowiec, Miami. Umów wizytę w Booksy.",
   openGraph: {
-    title: "Dubai Beauty Center — medycyna estetyczna klasy mistrzowskiej",
+    title: "Dubai Beauty Center, medycyna estetyczna klasy mistrzowskiej",
     description:
       "Face balancing, usta, BTX i lifting w wykonaniu mistrzyni Polski i świata. Poznań · Wągrowiec · Miami.",
     images: ["https://d375139ucebi94.cloudfront.net/region2/pl/223155/inspiration/30f49ca5cce945eeb99d0f000b8240-dubai-beauty-center-inspiration-7ba4f66a7fab4c098a5e25e89ca92d-booksy.jpeg"],

@@ -36,7 +36,7 @@ export default function Kontakt() {
         Poznań. Wągrowiec.<br /><span className="italic text-burgundy">Miami.</span>
       </h1>
       <p className="mt-5 max-w-2xl text-lg leading-relaxed text-espresso/72">
-        Dwa gabinety w Polsce i praca w USA. Najszybsza droga do terminu to Booksy —
+        Dwa gabinety w Polsce i praca w USA. Najszybsza droga do terminu to Booksy ,
         wybierasz zabieg i godzinę, a my potwierdzamy wizytę.
       </p>
 
@@ -44,7 +44,7 @@ export default function Kontakt() {
         {locations.map((l) => (
           <article key={l.name} className="overflow-hidden rounded-[32px] bg-white shadow-lg shadow-espresso/5">
             <div className="relative aspect-[16/8]">
-              <Image src={l.img} alt={`Dubai Beauty Center — ${l.name}`} fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
+              <Image src={l.img} alt={`Dubai Beauty Center, ${l.name}`} fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
               {l.main && <span className="absolute left-4 top-4 rounded-full bg-burgundy px-4 py-2 text-xs font-bold text-white">Gabinet główny</span>}
             </div>
             <div className="p-7">
@@ -88,7 +88,7 @@ export default function Kontakt() {
 
       <section className="mt-10 overflow-hidden rounded-[32px] border border-espresso/10">
         <iframe
-          title="Mapa — Dubai Beauty Center Owińska"
+          title="Mapa, Dubai Beauty Center Owińska"
           src="https://www.google.com/maps?q=Stawowa%201%2C%2062-004%20Owi%C5%84ska&output=embed"
           className="h-[420px] w-full"
           loading="lazy"

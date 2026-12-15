@@ -26,7 +26,7 @@ export const categories: Category[] = [
       s("Konsultacja bez zabiegu", 120, "30 min"),
       s("Analizer twarzy 3D i dobór pielęgnacji", 200, "30 min"),
       s("Laminacja brwi + farbka", 120, "1 godz."),
-      s("Pakiet VIP — kompleksowe odmłodzenie", 5500, "4 godz.", "Cały dzień zabiegowy, plan dobrany indywidualnie. Dla zapracowanych i osób mieszkających za granicą."),
+      s("Pakiet VIP: kompleksowe odmłodzenie", 5500, "4 godz.", "Cały dzień zabiegowy, plan dobrany indywidualnie. Dla zapracowanych i osób mieszkających za granicą."),
     ],
   },
   {
@@ -35,9 +35,9 @@ export const categories: Category[] = [
     tagline: "Precyzyjne wygładzenie, bez efektu maski.",
     services: [
       s("BTX Full Face", 1500, "30 min"),
-      s("BTX — 1 okolica", 450, "25 min"),
-      s("BTX — pakiet 2 okolice", 800, "25 min"),
-      s("BTX — pakiet 3 okolice", 990, "30 min"),
+      s("BTX: 1 okolica", 450, "25 min"),
+      s("BTX: pakiet 2 okolice", 800, "25 min"),
+      s("BTX: pakiet 3 okolice", 990, "30 min"),
       s("Lwia zmarszczka", 450, "15 min"),
       s("Zmarszczki poprzeczne czoła", 450, "15 min"),
       s("Kurze łapki", 450, "15 min"),
@@ -46,12 +46,12 @@ export const categories: Category[] = [
       s("Uśmiech dziąsłowy (gummy smile)", 350, "20 min"),
       s("Uniesienie kącików ust / marionetki", 350, "15 min"),
       s("Lifting brwi", 800, "15 min"),
-      s("Barbie nos — wysmuklenie nosa", 450, "25 min"),
-      s("Barbie Botox — wysmuklenie szyi", 1400, "30 min"),
+      s("Barbie nos: wysmuklenie nosa", 450, "25 min"),
+      s("Barbie Botox: wysmuklenie szyi", 1400, "30 min"),
       s("Platyzma szyi", 500, "20 min"),
       s("Bruksizm", 800, "30 min"),
       s("Nadpotliwość (pachy, dłonie, stopy)", 1300, "1 godz."),
-      s("Migrena — szyja, plecy, czoło", 1400, "30 min"),
+      s("Migrena: szyja, plecy, czoło", 1400, "30 min"),
       s("Wdowi garb", 1400, "20 min"),
       s("BTX lifting pośladków", 950, "30 min", "Efekt utrzymuje się ok. 4–5 miesięcy."),
       s("Broda brukowana", 300, "15 min"),
@@ -63,20 +63,20 @@ export const categories: Category[] = [
     tagline: "Płasko, proporcjonalnie, w zgodzie z twarzą.",
     services: [
       s("Modelowanie ust na płasko", 950, "1 godz."),
-      s("Russian Lips — duże objętości", 950, "1 godz."),
+      s("Russian Lips: duże objętości", 950, "1 godz."),
       s("Odmłodzenie ust bez powiększania", 950, "45 min"),
-      s("Usta SOS — naprawa migracji (pakiet)", 1600, "2 wizyty", "Test alergiczny, hialuronidaza i nowe modelowanie w cenie pakietu."),
+      s("Usta SOS: naprawa migracji (pakiet)", 1600, "2 wizyty", "Test alergiczny, hialuronidaza i nowe modelowanie w cenie pakietu."),
       s("Hialuronidaza + test alergiczny", 750, "45 min"),
     ],
   },
   {
     id: "wolumetria",
     name: "Wolumetria twarzy",
-    tagline: "Face balancing — specjalizacja mistrzyni świata.",
+    tagline: "Face balancing: specjalizacja mistrzyni świata.",
     services: [
-      s("Wolumetria Full Face — efekt delikatny", 2800, "1 godz. 15 min"),
-      s("Wolumetria Full Face — efekt wyraźny", 3800, "1 godz. 30 min"),
-      s("Efekt Jolie — dolna partia twarzy", 2000, "45 min"),
+      s("Wolumetria Full Face: efekt delikatny", 2800, "1 godz. 15 min"),
+      s("Wolumetria Full Face: efekt wyraźny", 3800, "1 godz. 30 min"),
+      s("Efekt Jolie: dolna partia twarzy", 2000, "45 min"),
       s("Policzki 2 ml", 1500, "1 godz."),
       s("Żuchwa 2 ml", 1500, "45 min"),
       s("Broda 1 ml", 800, "30 min"),
@@ -89,12 +89,12 @@ export const categories: Category[] = [
     name: "Stymulatory tkankowe",
     tagline: "Jakość skóry budowana od środka.",
     services: [
-      s("Stymulator liftingujący — twarz", 950, "1 godz."),
-      s("Stymulator ujędrniający — twarz + szyja", 1500, "1 godz."),
-      s("Stymulator — twarz + szyja + dekolt", 1600, "1 godz."),
+      s("Stymulator liftingujący: twarz", 950, "1 godz."),
+      s("Stymulator ujędrniający: twarz + szyja", 1500, "1 godz."),
+      s("Stymulator: twarz + szyja + dekolt", 1600, "1 godz."),
       s("Stymulator pod oczy", 950, "30 min", "Dolina łez, zagęszczenie skóry pod oczami, cienie."),
       s("Stymulator + mezoterapia pod oczy", 950, "30 min"),
-      s("Stymulator ciało — jedna okolica", 950, "1 godz.", "Blizny, rozstępy, wiotka skóra."),
+      s("Stymulator ciało: jedna okolica", 950, "1 godz.", "Blizny, rozstępy, wiotka skóra."),
       s("Biopeeling + stymulator", 1300, "30 min"),
       s("Szybkie odmłodzenie: RF + stymulator + plazma", 1600, "1 godz."),
       s("Odmłodzenie dłoni", 1100, "30 min"),
@@ -105,16 +105,16 @@ export const categories: Category[] = [
     name: "Mezoterapia i egzosomy",
     tagline: "Nawilżenie, regeneracja, glow.",
     services: [
-      s("Mezoterapia igłowa — twarz", 550, "45 min"),
-      s("Mezoterapia igłowa — twarz + szyja", 650, "45 min"),
-      s("Mezoterapia igłowa — twarz + szyja + dekolt", 750, "30 min"),
-      s("Mezoterapia twarzy — pakiet 3 zabiegów", 1490, "45 min"),
+      s("Mezoterapia igłowa: twarz", 550, "45 min"),
+      s("Mezoterapia igłowa: twarz + szyja", 650, "45 min"),
+      s("Mezoterapia igłowa: twarz + szyja + dekolt", 750, "30 min"),
+      s("Mezoterapia twarzy: pakiet 3 zabiegów", 1490, "45 min"),
       s("Stymulator + mezoterapia obkurczająca", 1400, "50 min"),
       s("Mezoterapia obkurczająca na wiotką skórę", 750, "30 min"),
       s("Tropokolagen", 550, "30 min"),
-      s("Egzosomy — twarz", 1200, "1 godz."),
-      s("Egzosomy — twarz + szyja", 1400, "1 godz."),
-      s("Egzosomy — twarz + szyja + dekolt", 1550, "1 godz. 15 min"),
+      s("Egzosomy: twarz", 1200, "1 godz."),
+      s("Egzosomy: twarz + szyja", 1400, "1 godz."),
+      s("Egzosomy: twarz + szyja + dekolt", 1550, "1 godz. 15 min"),
     ],
   },
   {
@@ -122,12 +122,12 @@ export const categories: Category[] = [
     name: "Lifting i nici",
     tagline: "Owal twarzy bez skalpela.",
     services: [
-      s("Lifting twarzy Full Face — pakiet", 5000, "2 godz. 30 min"),
-      s("Lifting policzków — nici z haczykami", 3500, "2 godz."),
-      s("Nici PDO rewitalizujące — 20 nici", 950, "45 min"),
-      s("Nici PDO rewitalizujące — 30 nici", 1200, "45 min"),
-      s("Nici PDO rewitalizujące — 40 nici", 1600, "1 godz."),
-      s("Nici PDO rewitalizujące — 50 nici", 2500, "1 godz."),
+      s("Lifting twarzy Full Face: pakiet", 5000, "2 godz. 30 min"),
+      s("Lifting policzków: nici z haczykami", 3500, "2 godz."),
+      s("Nici PDO rewitalizujące: 20 nici", 950, "45 min"),
+      s("Nici PDO rewitalizujące: 30 nici", 1200, "45 min"),
+      s("Nici PDO rewitalizujące: 40 nici", 1600, "1 godz."),
+      s("Nici PDO rewitalizujące: 50 nici", 2500, "1 godz."),
       s("Nici polimlekowe", 2500, "1 godz."),
     ],
   },
@@ -136,17 +136,17 @@ export const categories: Category[] = [
     name: "Technologie: HIFU, laser, RF",
     tagline: "Urządzenia, które pracują na efekt.",
     services: [
-      s("HIFU — twarz", 1500, "30 min"),
-      s("HIFU — twarz + szyja + dekolt", 1600, "30 min"),
-      s("HIFU — podbródek", 850, "30 min"),
-      s("HIFU — brzuch", 1800, "30 min"),
-      s("HIFU — boki lub pelikany", 800, "30 min"),
-      s("Laser CO2 frakcyjny — twarz", 1500, "45 min"),
-      s("Laser CO2 — twarz + szyja", 2000, "45 min"),
-      s("Laser CO2 — twarz + szyja + dekolt", 2500, "55 min"),
-      s("Laser CO2 — mała okolica", 400, "20 min"),
+      s("HIFU: twarz", 1500, "30 min"),
+      s("HIFU: twarz + szyja + dekolt", 1600, "30 min"),
+      s("HIFU: podbródek", 850, "30 min"),
+      s("HIFU: brzuch", 1800, "30 min"),
+      s("HIFU: boki lub pelikany", 800, "30 min"),
+      s("Laser CO2 frakcyjny: twarz", 1500, "45 min"),
+      s("Laser CO2: twarz + szyja", 2000, "45 min"),
+      s("Laser CO2: twarz + szyja + dekolt", 2500, "55 min"),
+      s("Laser CO2: mała okolica", 400, "20 min"),
       s("Radiofrekwencja medyczna Artmed", 559, "45 min"),
-      s("Radiofrekwencja Artmed — pakiet 3 zabiegów", 1299, "30 min"),
+      s("Radiofrekwencja Artmed: pakiet 3 zabiegów", 1299, "30 min"),
       s("Zimna plazma Zemits EvoPlasm", 150, "30 min"),
     ],
   },
@@ -157,7 +157,7 @@ export const categories: Category[] = [
     services: [
       s("Likwidacja podbródka", 600, "30 min"),
       s("Wysmuklenie twarzy Full Face", 850, "30 min"),
-      s("Wysmuklenie ciała — wybrana okolica", 750, "45 min"),
+      s("Wysmuklenie ciała: wybrana okolica", 750, "45 min"),
     ],
   },
   {
@@ -166,9 +166,9 @@ export const categories: Category[] = [
     tagline: "Włosy zaczynają się od skóry głowy.",
     services: [
       s("Mezoterapia skóry głowy", 450, "30 min"),
-      s("Mezoterapia skóry głowy — pakiet 3 zabiegów", 1200, "30 min"),
+      s("Mezoterapia skóry głowy: pakiet 3 zabiegów", 1200, "30 min"),
       s("Dr Cyj", 750, "30 min"),
-      s("Dr Cyj — pakiet 3 zabiegów", 1800, "30 min"),
+      s("Dr Cyj: pakiet 3 zabiegów", 1800, "30 min"),
       s("Egzosomy na skórę głowy", 650, "30 min"),
     ],
   },
@@ -182,7 +182,7 @@ export const categories: Category[] = [
       s("Kwasy złuszczające", 350, "30 min"),
       s("Peeling wyszczuplający / mikroigły spongilla", 300, "30 min"),
       s("Maska premium", 380, "30 min"),
-      s("Regeneracja twarzy dla kobiet w ciąży — pakiet", 500, "1 godz."),
+      s("Regeneracja twarzy dla kobiet w ciąży: pakiet", 500, "1 godz."),
     ],
   },
 ];
@@ -215,7 +215,7 @@ export const treatments: Treatment[] = [
     headline: "Harmonia całej twarzy, nie jednej okolicy",
     description:
       "Autorskie modelowanie proporcji twarzy kwasem hialuronowym: policzki, żuchwa, broda i owal układane w jedną, spójną całość. To kategoria, w której Ewelina Rybarczyk zdobyła tytuły mistrzowskie w Polsce i na świecie.",
-    benefits: ["Poprawa owalu i linii żuchwy", "Przywrócenie objętości policzków", "Efekt delikatny lub wyraźny — do wyboru", "Plan ustalany na konsultacji"],
+    benefits: ["Poprawa owalu i linii żuchwy", "Przywrócenie objętości policzków", "Efekt delikatny lub wyraźny, do wyboru", "Plan ustalany na konsultacji"],
     forWhom: "Dla osób, które widzą utratę objętości, opadanie owalu albo asymetrię i chcą efektu odmłodzenia bez zmiany rysów.",
   },
   {
@@ -304,13 +304,13 @@ export const treatments: Treatment[] = [
     tags: ["VIP", "Cały dzień"],
     headline: "Jeden dzień. Pełna metamorfoza.",
     description:
-      "Zestaw zabiegów odmładzających dobrany indywidualnie — nici, stymulatory, kwas hialuronowy, BTX i technologie — zarezerwowany jako cały dzień zabiegowy, z poczęstunkiem i prezentami od firmy.",
+      "Zestaw zabiegów odmładzających dobrany indywidualnie: nici, stymulatory, kwas hialuronowy, BTX i technologie, zarezerwowany jako cały dzień zabiegowy, z poczęstunkiem i prezentami od firmy.",
     benefits: ["Plan szyty na miarę w jeden dzień", "Idealny przy pobycie z zagranicy", "Możliwość terminu weekendowego", "Opieka Eweliny przez cały proces"],
     forWhom: "Dla zapracowanych i osób mieszkających za granicą, które chcą kompleksowej odnowy bez serii wizyt.",
   },
   {
     slug: "usta-sos",
-    name: "Usta SOS — naprawa migracji",
+    name: "Usta SOS: naprawa migracji",
     category: "Usta",
     price: 1600,
     duration: "2 wizyty",
@@ -325,7 +325,7 @@ export const treatments: Treatment[] = [
   },
   {
     slug: "hifu-twarz",
-    name: "HIFU — twarz, szyja, dekolt",
+    name: "HIFU: twarz, szyja, dekolt",
     category: "Technologie",
     price: 1600,
     duration: "30 min",
@@ -355,7 +355,7 @@ export const treatments: Treatment[] = [
   },
   {
     slug: "egzosomy",
-    name: "Egzosomy — twarz",
+    name: "Egzosomy: twarz",
     category: "Regeneracja",
     price: 1200,
     duration: "1 godz.",
@@ -381,7 +381,7 @@ export const treatments: Treatment[] = [
     description:
       "Rozmowa, analiza skóry i uczciwa rekomendacja: co ma sens, co poczeka, a czego nie warto robić. Analizer 3D pozwala zmierzyć kondycję skóry i dobrać pielęgnację domową.",
     benefits: ["Indywidualny plan zabiegowy", "Analiza komputerowa skóry 3D", "Dobór pielęgnacji domowej", "Bez presji na zakup zabiegu"],
-    forWhom: "Dla każdego, kto nie wie, od czego zacząć — i chce decyzji opartej na analizie, nie na trendach.",
+    forWhom: "Dla każdego, kto nie wie, od czego zacząć i chce decyzji opartej na analizie, nie na trendach.",
   },
 ];
 
@@ -431,7 +431,7 @@ export const results = [
 ];
 
 export const trainingTopics = [
-  "Autologia — fibryna i osocze",
+  "Autologia: fibryna i osocze",
   "Modelowanie ust: basic i master",
   "Wolumetria podstawowa i Dubai Face",
   "BTX bez schematu",
@@ -439,16 +439,16 @@ export const trainingTopics = [
   "Mezoterapia i egzosomy",
   "Nici COG i lifting",
   "Lipoliza i modelowanie sylwetki",
-  "Oczy — klucz do młodości",
+  "Oczy: klucz do młodości",
   "Pierwsza pomoc i powikłania",
   "Szkoła Medycyny Estetycznej",
   "Biznes gabinetu i marka osobista",
 ];
 
 export const awards = [
-  { place: "1. miejsce", title: "Mistrzostwa Świata — wolumetria męska", detail: "Warszawa 2024" },
-  { place: "2. miejsce", title: "Mistrzostwa Polski — wolumetria, kategoria Grandmaster", detail: "2024" },
-  { place: "3. miejsce", title: "Mistrzostwa Polski — Russian Lips, kategoria Grandmaster", detail: "2024" },
+  { place: "1. miejsce", title: "Mistrzostwa Świata: wolumetria męska", detail: "Warszawa 2024" },
+  { place: "2. miejsce", title: "Mistrzostwa Polski: wolumetria, kategoria Grandmaster", detail: "2024" },
+  { place: "3. miejsce", title: "Mistrzostwa Polski: Russian Lips, kategoria Grandmaster", detail: "2024" },
   { place: "Jury", title: "Międzynarodowe mistrzostwa medycyny estetycznej", detail: "Warszawa · nagroda jury 2025" },
 ];
 
@@ -463,7 +463,7 @@ export const faqs = [
   },
   {
     q: "Jak umówić wizytę?",
-    a: "Najszybciej przez Booksy — wybierasz zabieg, termin i potwierdzasz wizytę online. Możesz też zadzwonić: 504 590 551.",
+    a: "Najszybciej przez Booksy. Wybierasz zabieg, termin i potwierdzasz wizytę online. Możesz też zadzwonić: 504 590 551.",
   },
   {
     q: "Czy ceny na stronie są ostateczne?",
@@ -471,11 +471,11 @@ export const faqs = [
   },
   {
     q: "Mieszkam za granicą. Czy da się zrobić wszystko w jeden dzień?",
-    a: "Tak — do tego powstał Pakiet VIP (5 500 zł, 4 godz.): kompleksowe odmłodzenie dobrane indywidualnie w jeden dzień zabiegowy, z możliwością terminu weekendowego.",
+    a: "Tak, do tego powstał Pakiet VIP (5 500 zł, 4 godz.): kompleksowe odmłodzenie dobrane indywidualnie w jeden dzień zabiegowy, z możliwością terminu weekendowego.",
   },
   {
     q: "Czy prowadzicie szkolenia dla zabiegowców?",
-    a: "Tak. Dubai Academy w Poznaniu to szkoła medycyny estetycznej i szkolenia tematyczne — od modelowania ust i wolumetrii po BTX bez schematu i powikłania. Możliwe dofinansowanie dla firm. Szczegóły na stronie Szkolenia.",
+    a: "Tak. Dubai Academy w Poznaniu to szkoła medycyny estetycznej i szkolenia tematyczne, od modelowania ust i wolumetrii po BTX bez schematu i powikłania. Możliwe dofinansowanie dla firm. Szczegóły na stronie Szkolenia.",
   },
 ];
 
