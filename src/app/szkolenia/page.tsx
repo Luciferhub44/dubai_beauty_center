@@ -2,6 +2,7 @@ import Image from "next/image";
 import { BadgeCheck, BookOpenCheck, BriefcaseBusiness, ShieldAlert, Users } from "lucide-react";
 import { Eyebrow, GhostLink } from "@/components/cards";
 import TrainingFunnel from "@/components/training-funnel";
+import { GRADUATES_IMAGE } from "@/lib/graduates";
 import { INSTAGRAM_OWNER, PHONE, PHONE_HREF, trainingTopics } from "@/lib/data";
 
 export const metadata = { title: "Szkolenia Dubai Academy", description: "Szkoła medycyny estetycznej w Poznaniu: wolumetria, usta, BTX bez schematu, stymulatory, powikłania i biznes gabinetu." };
@@ -40,6 +41,13 @@ export default function Szkolenia() {
             Oferta z przypiętego posta Dubai Beauty Center: od technik podstawowych po masterclassy
             i szkołę medycyny estetycznej. Każdy temat łączy teorię, praktykę i bezpieczeństwo.
           </p>
+          <figure className="relative mt-6 overflow-hidden rounded-[28px]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={GRADUATES_IMAGE} alt="Absolwentki szkolenia Dubai Academy z Eweliną Rybarczyk w gabinecie Dubai Beauty Center" className="aspect-[4/5] w-full object-cover object-top sm:aspect-[16/10] lg:aspect-[4/5]" />
+            <figcaption className="absolute inset-x-3 bottom-3 rounded-full bg-espresso/75 px-4 py-2 text-center text-xs font-bold text-ivory backdrop-blur">
+              Absolwentki Dubai Academy po szkoleniu
+            </figcaption>
+          </figure>
         </div>
         <div className="lg:col-span-7 grid gap-3 sm:grid-cols-2">
           {trainingTopics.map((t, i) => (
@@ -84,9 +92,6 @@ export default function Szkolenia() {
             <div className="mt-7 flex flex-wrap gap-3">
               <a href={wa} target="_blank" rel="noreferrer" className="rounded-full border border-white/40 px-6 py-3.5 font-bold transition hover:bg-white hover:text-espresso">WhatsApp</a>
               <a href={PHONE_HREF} className="rounded-full border border-white/40 px-6 py-3.5 font-bold transition hover:bg-white hover:text-espresso">Zadzwoń: {PHONE}</a>
-            </div>
-            <div className="relative mt-8 hidden min-h-[220px] overflow-hidden rounded-[28px] lg:block">
-              <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/service_photos/9d6581a769fd498eb89c4ccff1aa9ed1.jpeg" alt="Praktyka zabiegowa, modelowanie ust" fill sizes="40vw" className="object-cover" />
             </div>
           </div>
           <div className="p-4 sm:p-6 lg:col-span-7 lg:pl-0">

@@ -95,7 +95,7 @@ export default function TrainingFunnel() {
 
   if (done) {
     return (
-      <div className="rounded-[32px] bg-white p-6 text-center shadow-xl shadow-espresso/10 sm:p-10">
+      <div className="rounded-[32px] bg-white p-6 text-center text-espresso shadow-xl shadow-espresso/10 sm:p-10">
         <span className="mx-auto grid size-16 place-items-center rounded-full bg-burgundy text-white"><BadgeCheck className="size-8" /></span>
         <h3 className="font-display mt-5 text-3xl sm:text-4xl">{result.label}</h3>
         <p className="mx-auto mt-3 max-w-xl leading-relaxed text-espresso/72">{result.text}</p>
@@ -116,7 +116,7 @@ export default function TrainingFunnel() {
   }
 
   return (
-    <div className="rounded-[32px] bg-white p-6 shadow-xl shadow-espresso/10 sm:p-10">
+    <div className="rounded-[32px] bg-white p-6 text-espresso shadow-xl shadow-espresso/10 sm:p-10">
       <div className="flex items-center justify-between gap-4">
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-burgundy">Krok {step + 1} z {STEPS.length}: {STEPS[step]}</p>
         <p className="text-sm font-semibold text-espresso/50">{Math.round(((step + 1) / STEPS.length) * 100)}%</p>
