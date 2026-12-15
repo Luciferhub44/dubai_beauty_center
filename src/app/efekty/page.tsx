@@ -8,6 +8,7 @@ export const metadata = { title: "Efekty przed i po", description: "Prawdziwe ef
 
 export default function Efekty() {
   return (
+    <>
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <Eyebrow>Efekty</Eyebrow>
       <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
@@ -38,7 +39,8 @@ export default function Efekty() {
         </div>
       </div>
 
-      <div className="-mx-4 sm:-mx-6 lg:-mx-8"><Reviews limit={9} /></div>
+      </div>
+      <Reviews limit={12} /><div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <p className="mt-2 text-sm text-espresso/68">
         Efekty zabiegów są indywidualne i zależą m.in. od anatomii, jakości skóry oraz pielęgnacji po zabiegu.
         Więcej prac: <a className="font-bold text-burgundy underline" href={INSTAGRAM} target="_blank" rel="noreferrer">@dubai_beauty_center</a>
@@ -48,5 +50,6 @@ export default function Efekty() {
         <GhostLink href={INSTAGRAM}>Efekty na Instagramie</GhostLink>
       </div>
     </div>
+    </>
   );
 }

@@ -116,14 +116,14 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-4 auto-rows-[190px]">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 auto-rows-[180px] sm:auto-rows-[190px]">
           {[
-            { title: "Usta", sub: "Modelowanie na płasko · od 950 zł", img: "https://d375139ucebi94.cloudfront.net/region2/pl/223155/service_photos/939c1eb945e64bae9c3e69a2d06b99d1.jpeg", href: "/zabiegi/modelowanie-ust", span: "md:col-span-2 md:row-span-2" },
-            { title: "Owal i żuchwa", sub: "Wolumetria · Efekt Jolie", img: "https://d375139ucebi94.cloudfront.net/region2/pl/225365/service_photos/7da53c1fce374ff4bcb3da3cc5f4030c.jpeg", href: "/zabiegi/efekt-jolie", span: "md:col-span-2" },
+            { title: "Usta", sub: "Modelowanie na płasko · od 950 zł", img: "https://d375139ucebi94.cloudfront.net/region2/pl/223155/service_photos/939c1eb945e64bae9c3e69a2d06b99d1.jpeg", href: "/zabiegi/modelowanie-ust", span: "sm:col-span-2 sm:row-span-2 lg:col-span-2" },
+            { title: "Owal i żuchwa", sub: "Wolumetria · Efekt Jolie", img: "https://d375139ucebi94.cloudfront.net/region2/pl/225365/service_photos/7da53c1fce374ff4bcb3da3cc5f4030c.jpeg", href: "/zabiegi/efekt-jolie", span: "sm:col-span-2 lg:col-span-2" },
             { title: "Zmarszczki mimiczne", sub: "BTX Full Face · 1 500 zł", img: "https://d375139ucebi94.cloudfront.net/region2/pl/223155/service_photos/900e1f4204684eedb351da6adb030669.jpeg", href: "/zabiegi/btx-full-face", span: "" },
             { title: "Jakość skóry", sub: "Stymulatory · egzosomy · laser", img: "https://d375139ucebi94.cloudfront.net/region2/pl/223155/service_photos/9d6581a769fd498eb89c4ccff1aa9ed1.jpeg", href: "/zabiegi/egzosomy", span: "" },
           ].map((c) => (
-            <Link key={c.title} href={c.href} className={`group relative overflow-hidden rounded-[28px] ${c.span}`}>
+            <Link key={c.title} href={c.href} className={`bento-shine group relative overflow-hidden rounded-[28px] ${c.span}`}>
               <Image src={c.img} alt={c.title} fill sizes="(max-width:768px) 100vw, 50vw" className="object-cover transition duration-700 group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/10 to-transparent" />
               <span className="absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-white text-espresso transition group-hover:bg-goldlight">
@@ -261,7 +261,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Reviews limit={6} />
+      <Reviews limit={12} />
 
       {/* FAQ */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-10 sm:pb-14 grid gap-8 lg:grid-cols-12">
@@ -272,12 +272,12 @@ export default function Home() {
         </div>
         <div className="lg:col-span-7 divide-y divide-espresso/10 border-y border-espresso/10">
           {faqs.map((f, i) => (
-            <details key={f.q} className="group py-5" open={i === 0}>
+            <details key={f.q} className="faq group py-5" open={i === 0}>
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl sm:text-2xl">
                 <span><span className="text-gold mr-3">{String(i + 1).padStart(2, "0")}</span>{f.q}</span>
                 <span className="text-2xl text-burgundy transition group-open:rotate-45">+</span>
               </summary>
-              <p className="mt-3 leading-relaxed text-espresso/72 pr-8">{f.a}</p>
+              <p className="faq-body mt-3 leading-relaxed text-espresso/72 pr-8">{f.a}</p>
             </details>
           ))}
         </div>

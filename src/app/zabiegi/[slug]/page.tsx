@@ -100,12 +100,12 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
               ["Czy cena może się zmienić?", "Cena z cennika jest orientacyjna. Dokładny zakres i koszt ustalamy na konsultacji, po ocenie twarzy i skóry, przed rozpoczęciem zabiegu."],
               ["Jak przygotować się do wizyty?", "Przyjdź bez makijażu w okolicy zabiegowej i poinformuj nas o lekach, chorobach oraz wcześniejszych zabiegach. Resztą zajmiemy się my."],
             ].map(([q, a]) => (
-              <details key={q} className="group py-5">
+              <details key={q} className="faq group py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl">
                   {q}
                   <span className="text-2xl text-burgundy transition group-open:rotate-45">+</span>
                 </summary>
-                <p className="mt-3 leading-relaxed text-espresso/72 pr-8">{a}</p>
+                <p className="faq-body mt-3 leading-relaxed text-espresso/72 pr-8">{a}</p>
               </details>
             ))}
           </div>

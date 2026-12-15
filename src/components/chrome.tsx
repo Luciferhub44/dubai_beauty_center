@@ -78,7 +78,7 @@ export function Header() {
       <header className="sticky top-3 z-40 px-3 sm:px-6">
         <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-full border border-espresso/10 bg-cream/85 py-2.5 pl-5 pr-2.5 shadow-lg shadow-espresso/10 backdrop-blur-xl">
           <Logo />
-          <nav className="hidden lg:flex items-center gap-1 text-sm font-semibold" onMouseLeave={() => setMega(false)}>
+          <nav className="hidden lg:flex items-center gap-0.5 text-[13px] font-semibold xl:gap-1 xl:text-sm" onMouseLeave={() => setMega(false)}>
             {nav.map(([label, href]) => (
               <Link
                 key={href}
@@ -105,7 +105,7 @@ export function Header() {
           </nav>
           <div className="flex items-center gap-2">
             <Link href="/en" className="hidden md:block rounded-full border border-espresso/15 px-3.5 py-2 text-xs font-bold tracking-widest hover:bg-sand/70" hrefLang="en">EN</Link>
-            <a href={PHONE_HREF} className="hidden md:flex items-center gap-2 text-sm font-bold mr-1">
+            <a href={PHONE_HREF} className="hidden xl:flex items-center gap-2 text-sm font-bold mr-1">
               <Phone className="size-4 text-burgundy" /> {PHONE}
             </a>
             <button
@@ -223,7 +223,7 @@ export function Header() {
       {!open && !planOpen && (
         <nav
           aria-label="Nawigacja mobilna"
-          className="fixed inset-x-3 bottom-3 z-40 rounded-[28px] border border-espresso/10 bg-cream/92 shadow-2xl shadow-espresso/25 backdrop-blur-xl sm:hidden"
+          className="fixed inset-x-3 bottom-3 z-40 rounded-[28px] border border-espresso/10 bg-cream/92 shadow-2xl shadow-espresso/25 backdrop-blur-xl lg:hidden"
           style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
         >
           <div className="grid grid-cols-5 items-end px-2 pb-2 pt-2">
@@ -280,7 +280,7 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="bg-espresso text-ivory mt-0 pb-32 sm:pb-0">
+    <footer className="bg-espresso text-ivory mt-0 pb-32 lg:pb-0">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 grid gap-8 md:grid-cols-4">
         <div className="md:col-span-2">
           <Logo light />

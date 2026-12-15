@@ -111,3 +111,46 @@ a, button { -webkit-tap-highlight-color: transparent; }
 /* Card lift */
 .lift { transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s; }
 .lift:hover { transform: translateY(-6px); box-shadow: 0 32px 56px -24px rgba(33,23,18,.35); }
+
+/* ---------- Responsive hardening: sm / md / lg ---------- */
+html, body { overflow-x: clip; }
+img, video, iframe { max-width: 100%; }
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .type-hero { font-size: clamp(2.35rem, 11vw, 3rem); }
+  .type-h1 { font-size: clamp(2.2rem, 10vw, 2.9rem); }
+  .type-h2 { font-size: clamp(1.85rem, 8vw, 2.3rem); }
+  .btn { padding: 0.95rem 1.4rem; white-space: normal; text-align: center; }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  .type-hero { font-size: clamp(3rem, 7vw, 3.9rem); }
+  .type-h1 { font-size: clamp(2.8rem, 6.4vw, 3.7rem); }
+  .type-h2 { font-size: clamp(2.2rem, 4.6vw, 2.8rem); }
+}
+
+/* Testimonial marquee (pattern reference: 21st.dev magicui marquee / infinite moving cards) */
+@keyframes marquee-rev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.animate-marquee-rev { animation: marquee-rev 48s linear infinite; }
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+.marquee-paused:hover .animate-marquee,
+.marquee-paused:hover .animate-marquee-rev { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .animate-marquee-rev { animation: none; } }
+
+/* Bento shine (pattern reference: 21st.dev aceternity bento grid) */
+.bento-shine { position: relative; }
+.bento-shine::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.22) 48%, transparent 62%);
+  transform: translateX(-60%); transition: opacity .4s, transform .9s cubic-bezier(.22,1,.36,1);
+}
+.bento-shine:hover::after { opacity: 1; transform: translateX(60%); }
+
+/* Smooth FAQ accordion (pattern reference: 21st.dev kokonutui faq accordion) */
+details.faq > summary { list-style: none; cursor: pointer; }
+details.faq > summary::-webkit-details-marker { display: none; }
+details.faq .faq-chevron { transition: transform .35s cubic-bezier(.22,1,.36,1); }
+details.faq[open] .faq-chevron { transform: rotate(180deg); }
+details.faq .faq-body { animation: rise .45s cubic-bezier(.22,1,.36,1) both; }
