@@ -5,6 +5,7 @@ import { ArrowLink, Eyebrow, GhostLink, ServiceCard } from "@/components/cards";
 import TreatmentQuiz from "@/components/treatment-quiz";
 import Reviews from "@/components/reviews";
 import Reveal from "@/components/reveal";
+import HeroFlip from "@/components/hero-flip";
 import { BOOKSY, INSTAGRAM, awards, faqs, results, treatments, trainingTopics } from "@/lib/data";
 
 const marquee = [
@@ -23,7 +24,10 @@ export default function Home() {
   return (
     <>
       {/* HERO, editorial split */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10">
+      <section className="relative overflow-hidden">
+        <div className="aurora" aria-hidden />
+        <div className="dot-grid absolute inset-0" aria-hidden />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10">
         <div className="grid items-center gap-8 lg:grid-cols-12">
           <div className="relative z-10 lg:col-span-7 rise">
             <div className="flex flex-wrap gap-2">
@@ -38,6 +42,9 @@ export default function Home() {
             <p className="type-lead mt-6 max-w-xl text-espresso/75">
               Wolumetria, usta i lifting w wykonaniu Eweliny Rybarczyk, specjalistki face balancing,
               która szkoli zabiegowców i zasiada w jury międzynarodowych mistrzostw.
+            </p>
+            <p className="mt-5 font-display text-xl text-espresso/85 sm:text-2xl">
+              Specjalizacja: <span className="italic text-burgundy"><HeroFlip /></span>
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={BOOKSY} target="_blank" rel="noreferrer" className="btn btn-primary">
@@ -57,13 +64,26 @@ export default function Home() {
                 </div>
               ))}
             </div>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <span className="flex -space-x-2.5" aria-hidden>
+                {["A", "N", "P", "J", "K"].map((initial, idx) => (
+                  <span key={idx} className={`grid size-10 place-items-center rounded-full font-display text-sm ring-2 ring-ivory ${idx % 2 ? "bg-burgundy text-ivory" : "bg-sand text-espresso"}`}>{initial}</span>
+                ))}
+              </span>
+              <span className="text-sm font-semibold text-espresso/75">
+                <span className="flex gap-0.5" aria-hidden>
+                  {Array.from({ length: 5 }).map((_, s) => (<Star key={s} className="size-4 fill-gold text-gold" />))}
+                </span>
+                173 zweryfikowane opinie w Booksy
+              </span>
+            </div>
             <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-espresso/70">
               <MapPin className="size-4 text-burgundy" /> Owińska koło Poznania · Wągrowiec · Miami · 9:00–19:00
             </p>
           </div>
 
           <div className="relative lg:col-span-5">
-            <div className="relative overflow-hidden rounded-[36px] shadow-2xl shadow-espresso/25">
+            <div className="border-beam relative overflow-hidden rounded-[36px] shadow-2xl shadow-espresso/25">
               <Image src="https://d375139ucebi94.cloudfront.net/region2/pl/223155/inspiration/30f49ca5cce945eeb99d0f000b8240-dubai-beauty-center-inspiration-7ba4f66a7fab4c098a5e25e89ca92d-booksy.jpeg" alt="Ewelina Rybarczyk, właścicielka Dubai Beauty Center" width={900} height={1150} priority sizes="(max-width:1024px) 100vw, 42vw" className="aspect-[4/5] w-full object-cover object-top" />
               <div className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent" />
               <div className="absolute bottom-0 p-6 text-ivory">
@@ -72,17 +92,18 @@ export default function Home() {
                 <p className="text-sm text-ivory/85">Kosmetolog · trener · CEO 3 gabinetów</p>
               </div>
             </div>
-            <Link href="/o-nas" className="lift absolute -left-3 bottom-24 flex max-w-[240px] items-center gap-3 rounded-3xl bg-burgundy p-4 text-ivory shadow-2xl sm:-left-8">
+            <Link href="/o-nas" className="floaty lift absolute -left-3 bottom-24 flex max-w-[240px] items-center gap-3 rounded-3xl bg-burgundy p-4 text-ivory shadow-2xl sm:-left-8">
               <Trophy className="size-8 shrink-0 text-goldlight" />
               <span>
                 <span className="block font-display text-lg leading-tight">Mistrzyni świata</span>
                 <span className="text-sm text-ivory/80">Wolumetria, Warszawa 2024</span>
               </span>
             </Link>
-            <div className="absolute -right-2 top-6 flex items-center gap-2 rounded-full bg-white/90 px-4 py-2.5 font-bold shadow-xl backdrop-blur sm:-right-4">
+            <div className="floaty-slow absolute -right-2 top-6 flex items-center gap-2 rounded-full bg-white/90 px-4 py-2.5 font-bold shadow-xl backdrop-blur sm:-right-4">
               <Star className="size-4 fill-gold text-gold" /> 4.9 · 68 opinii
             </div>
           </div>
+        </div>
         </div>
       </section>
 
@@ -228,6 +249,9 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            <p className="mt-5 font-display text-xl text-espresso/85 sm:text-2xl">
+              Specjalizacja: <span className="italic text-burgundy"><HeroFlip /></span>
+            </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ArrowLink href="/o-nas" light>Poznaj Ewelinę</ArrowLink>
               <GhostLink href="/szkolenia" light>Szkolenia dla zabiegowców</GhostLink>
@@ -312,6 +336,9 @@ export default function Home() {
             <h2 className="font-display type-h2 mt-4">Twoja twarz. Plan mistrzyni.</h2>
             <p className="mt-5 text-lg text-ivory/85 leading-relaxed">
               Konsultacja 120 zł, 30 minut. Wychodzisz z planem, ceną i terminem, albo z uczciwą informacją, że zabieg nie jest Ci potrzebny.
+            </p>
+            <p className="mt-5 font-display text-xl text-espresso/85 sm:text-2xl">
+              Specjalizacja: <span className="italic text-burgundy"><HeroFlip /></span>
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={BOOKSY} target="_blank" rel="noreferrer" className="rounded-full bg-white px-7 py-4 font-bold text-espresso hover:bg-goldlight transition">Umów wizytę w Booksy</a>

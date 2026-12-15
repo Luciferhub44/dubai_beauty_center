@@ -210,3 +210,49 @@ details.faq .faq-body { animation: rise .45s cubic-bezier(.22,1,.36,1) both; }
   transition: transform .35s cubic-bezier(.22,1,.36,1);
 }
 .nav-link:hover::after { transform: scaleX(1); }
+
+/* ---------- Hero patterns (21st.dev references) ---------- */
+/* Aurora gradient blobs (aceternity aurora-background) */
+.aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.aurora::before, .aurora::after {
+  content: ""; position: absolute; border-radius: 9999px; filter: blur(70px); opacity: .55;
+}
+.aurora::before {
+  width: 560px; height: 560px; left: -160px; top: -220px;
+  background: radial-gradient(circle, rgba(217,188,138,.9), transparent 65%);
+  animation: aurora-drift 14s ease-in-out infinite alternate;
+}
+.aurora::after {
+  width: 520px; height: 520px; right: -140px; top: -120px;
+  background: radial-gradient(circle, rgba(92,31,36,.45), transparent 65%);
+  animation: aurora-drift 18s ease-in-out infinite alternate-reverse;
+}
+@keyframes aurora-drift {
+  from { transform: translate(0,0) scale(1); }
+  to { transform: translate(70px,50px) scale(1.15); }
+}
+/* Dot grid backdrop (magicui dot-pattern) */
+.dot-grid {
+  background-image: radial-gradient(rgba(33,23,18,.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, black, transparent);
+  mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, black, transparent);
+}
+/* Border beam around portrait (magicui border-beam) */
+.border-beam { position: relative; }
+.border-beam::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none;
+  background: conic-gradient(from var(--beam-angle, 0deg), transparent 0 78%, rgba(217,188,138,.95) 88%, transparent 96%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: beam-spin 5s linear infinite;
+}
+@property --beam-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes beam-spin { to { --beam-angle: 360deg; } }
+/* Gentle float for hero badges */
+@keyframes floaty { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+.floaty { animation: floaty 3.6s ease-in-out infinite alternate; }
+.floaty-slow { animation: floaty 5s ease-in-out infinite alternate-reverse; }
+@media (prefers-reduced-motion: reduce) {
+  .aurora::before, .aurora::after, .border-beam::after, .floaty, .floaty-slow { animation: none; }
+}
