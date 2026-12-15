@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CalendarCheck, Menu, MoonStar, Phone, ShoppingBag, Trash2, X } from "lucide-react";
+import { CalendarCheck, Home, Images, Menu, MoonStar, Phone, ShoppingBag, LayoutGrid, Trash2, X } from "lucide-react";
 import { BOOKSY, INSTAGRAM, PHONE, PHONE_HREF, formatPLN, treatments } from "@/lib/data";
 
 export type PlanItem = { name: string; price: number; duration: string };
@@ -219,21 +219,68 @@ export function Header() {
         </div>
       )}
 
-      <a
-        href={BOOKSY}
-        target="_blank"
-        rel="noreferrer"
-        className="fixed bottom-4 left-4 right-4 z-40 sm:hidden rounded-full bg-burgundy py-4 text-center font-bold text-white shadow-2xl"
-      >
-        Umów wizytę · Booksy
-      </a>
+      {/* Mobile app-style bottom navigation */}
+      {!open && !planOpen && (
+        <nav
+          aria-label="Nawigacja mobilna"
+          className="fixed inset-x-3 bottom-3 z-40 rounded-[28px] border border-espresso/10 bg-cream/92 shadow-2xl shadow-espresso/25 backdrop-blur-xl sm:hidden"
+          style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+        >
+          <div className="grid grid-cols-5 items-end px-2 pb-2 pt-2">
+            {[
+              { label: "Start", href: "/", icon: Home },
+              { label: "Zabiegi", href: "/zabiegi", icon: LayoutGrid },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`flex flex-col items-center gap-1 rounded-2xl py-1.5 text-[11px] font-bold ${
+                  pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href)) ? "text-burgundy" : "text-espresso/65"
+                }`}
+              >
+                <item.icon className="size-6" />
+                {item.label}
+              </Link>
+            ))}
+            <a
+              href={BOOKSY}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Umów wizytę w Booksy"
+              className="relative -mt-7 flex flex-col items-center gap-1 text-[11px] font-bold text-burgundy"
+            >
+              <span className="grid size-16 place-items-center rounded-full bg-burgundy text-white shadow-xl shadow-burgundy/40 ring-4 ring-ivory">
+                <CalendarCheck className="size-7" />
+              </span>
+              Umów
+            </a>
+            <Link
+              href="/efekty"
+              className={`flex flex-col items-center gap-1 rounded-2xl py-1.5 text-[11px] font-bold ${
+                pathname.startsWith("/efekty") ? "text-burgundy" : "text-espresso/65"
+              }`}
+            >
+              <Images className="size-6" />
+              Efekty
+            </Link>
+            <button
+              onClick={() => setOpen(true)}
+              className="flex flex-col items-center gap-1 rounded-2xl py-1.5 text-[11px] font-bold text-espresso/65"
+              aria-label="Otwórz menu"
+            >
+              <Menu className="size-6" />
+              Menu
+            </button>
+          </div>
+        </nav>
+      )}
     </>
   );
 }
 
 export function Footer() {
   return (
-    <footer className="bg-espresso text-ivory mt-0 pb-24 sm:pb-0">
+    <footer className="bg-espresso text-ivory mt-0 pb-32 sm:pb-0">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 grid gap-8 md:grid-cols-4">
         <div className="md:col-span-2">
           <Logo light />
