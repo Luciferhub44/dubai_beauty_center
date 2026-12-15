@@ -155,7 +155,7 @@ export default function Home() {
             <Eyebrow>Efekty</Eyebrow>
             <h2 className="font-display mt-4 text-4xl sm:text-5xl leading-[1.05]">Przed i po.<br /><span className="italic text-burgundy">Bez filtrów.</span></h2>
             <p className="mt-5 text-espresso/70 leading-relaxed">
-              Prawdziwe prace z gabinetu i profilu @dubai_beauty_center. Efekty są indywidualne ,
+              Prawdziwe prace wykonane w naszych gabinetach. Efekty są indywidualne,
               dlatego każdy plan zaczyna się od konsultacji, a nie od zdjęcia z internetu.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">

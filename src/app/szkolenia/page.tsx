@@ -38,7 +38,7 @@ export default function Szkolenia() {
           <Eyebrow>Oferta szkoleniowa</Eyebrow>
           <h2 className="font-display mt-4 text-4xl sm:text-5xl leading-[1.05]">Tematy, które budują zabiegowca</h2>
           <p className="mt-5 leading-relaxed text-espresso/72">
-            Oferta z przypiętego posta Dubai Beauty Center: od technik podstawowych po masterclassy
+            Dubai Academy prowadzi szkolenia od technik podstawowych po masterclassy
             i szkołę medycyny estetycznej. Każdy temat łączy teorię, praktykę i bezpieczeństwo.
           </p>
           <figure className="relative mt-6 overflow-hidden rounded-[28px]">

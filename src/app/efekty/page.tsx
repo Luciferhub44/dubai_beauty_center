@@ -14,7 +14,7 @@ export default function Efekty() {
           Przed i po.<br /><span className="italic text-burgundy">Prawdziwa praca.</span>
         </h1>
         <p className="max-w-md text-espresso/70 leading-relaxed">
-          Zdjęcia z gabinetu i profilu @dubai_beauty_center, gdzie regularnie publikujemy też efekty wygojone.
+          Zdjęcia prac wykonanych w Dubai Beauty Center, w tym efekty wygojone, nie tylko tuż po zabiegu.
         </p>
       </div>
 
